@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اصول جامع برنامه‌ریزی مالی و حفاظت خانواده | کتاب آموزشی مشاوران مالی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a2230;
+  --ink-soft:#3a4658;
+  --paper:#f7f4ee;
+  --paper-2:#efe9df;
+  --gold:#b8860b;
+  --gold-soft:#d4af37;
+  --deep:#0f3d3e;
+  --deep-2:#15514f;
+  --teal:#1d6e6b;
+  --rust:#9c4221;
+  --line:#d8cfc0;
+  --advisor:#0f3d3e;
+  --advisor-bg:#e8f0ee;
+  --client:#7a4510;
+  --client-bg:#f6edddff;
+  --warn:#8a2a1b;
+  --warn-bg:#f8e7e2;
+  --note:#1d4e6e;
+  --note-bg:#e5eef5;
+  --shadow:0 10px 40px -12px rgba(15,61,62,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:'Vazirmatn',sans-serif;
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(184,134,11,.05), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(15,61,62,.06), transparent 42%);
+  color:var(--ink);
+  line-height:2;
+  font-size:17px;
+  font-weight:400;
+  overflow-x:hidden;
+}
+/* ---------- Top bar ---------- */
+.topbar{
+  position:fixed;top:0;right:0;left:0;z-index:100;
+  background:rgba(15,61,62,.96);
+  backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 26px;
+  border-bottom:2px solid var(--gold);
+  box-shadow:0 4px 24px -8px rgba(0,0,0,.4);
+}
+.topbar .brand{
+  color:var(--paper);font-weight:800;font-size:1.05rem;letter-spacing:.2px;
+  display:flex;align-items:center;gap:10px;
+}
+.topbar .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--gold-soft);box-shadow:0 0 14px var(--gold-soft)}
+.menu-btn{
+  background:var(--gold);color:#1a2230;border:none;font-family:inherit;font-weight:700;
+  padding:9px 18px;border-radius:30px;cursor:pointer;font-size:.9rem;transition:.25s;
+}
+.menu-btn:hover{background:var(--gold-soft);transform:translateY(-1px)}
+/* ---------- Side nav ---------- */
+.sidenav{
+  position:fixed;top:0;right:-360px;width:340px;max-width:85vw;height:100%;z-index:200;
+  background:#0c3334;color:#e9e3d6;padding:70px 0 40px;overflow-y:auto;
+  transition:right .4s cubic-bezier(.16,1,.3,1);box-shadow:-12px 0 50px -10px rgba(0,0,0,.5);
+}
+.sidenav.open{right:0}
+.sidenav h3{padding:0 26px 14px;color:var(--gold-soft);font-size:1.1rem;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px}
+.sidenav a{
+  display:block;color:#d8d0c0;text-decoration:none;padding:11px 26px;font-size:.92rem;
+  border-right:3px solid transparent;transition:.2s;
+}
+.sidenav a:hover{background:rgba(255,255,255,.06);border-right-color:var(--gold);color:#fff;padding-right:32px}
+.sidenav a.sub{font-size:.84rem;padding-right:42px;opacity:.82}
+.sidenav a.sub:hover{padding-right:48px}
+.nav-close{position:absolute;top:18px;left:18px;background:none;border:none;color:#e9e3d6;font-size:1.8rem;cursor:pointer;line-height:1}
+.overlay{position:fixed;inset:0;background:rgba(8,25,26,.55);z-index:150;opacity:0;visibility:hidden;transition:.3s}
+.overlay.show{opacity:1;visibility:visible}
+/* ---------- Layout ---------- */
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+main{padding-top:60px}
+/* ---------- Hero ---------- */
+.hero{
+  min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;position:relative;padding:120px 22px 80px;
+  background:linear-gradient(160deg,#0f3d3e 0%,#15514f 55%,#1d6e6b 100%);
+  color:var(--paper);overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 22px),
+    radial-gradient(circle at 50% 120%, rgba(212,175,55,.22), transparent 55%);
+  pointer-events:none;
+}
+.hero .crest{
+  font-family:'Amiri',serif;font-size:2.6rem;color:var(--gold-soft);margin-bottom:8px;
+  letter-spacing:2px;position:relative;
+}
+.hero .crest::after{content:"";display:block;width:120px;height:2px;background:var(--gold-soft);margin:18px auto 0;opacity:.7}
+.hero h1{
+  font-size:clamp(1.9rem,5vw,3.4rem);font-weight:900;line-height:1.45;margin:26px 0 18px;
+  position:relative;text-shadow:0 2px 20px rgba(0,0,0,.25);
+}
+.hero .sub{font-size:clamp(1rem,2.4vw,1.3rem);font-weight:300;max-width:680px;opacity:.94;position:relative}
+.hero .tag{
+  margin-top:40px;display:inline-block;border:1px solid rgba(212,175,55,.6);
+  color:var(--gold-soft);padding:10px 26px;border-radius:40px;font-size:.9rem;font-weight:500;
+  letter-spacing:.5px;position:relative;background:rgba(0,0,0,.12);
+}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--gold-soft);font-size:1.6rem;animation:bob 1.8s infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+/* ---------- Sections ---------- */
+.chapter{padding:70px 0 30px;scroll-margin-top:80px}
+.chapter-tag{
+  display:inline-block;background:var(--gold);color:#1a2230;font-weight:800;
+  padding:5px 16px;border-radius:6px;font-size:.82rem;letter-spacing:.5px;margin-bottom:16px;
+}
+.chapter h2{
+  font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;color:var(--deep);line-height:1.5;
+  margin-bottom:10px;position:relative;padding-bottom:18px;
+}
+.chapter h2::after{content:"";position:absolute;bottom:0;right:0;width:90px;height:4px;background:var(--gold);border-radius:4px}
+.chapter .lead{font-size:1.12rem;color:var(--ink-soft);margin:18px 0 28px;font-weight:500}
+h3{font-size:1.45rem;font-weight:800;color:var(--deep-2);margin:42px 0 14px;line-height:1.6}
+h3 .num{color:var(--gold);font-family:'Amiri',serif;margin-left:8px}
+h4{font-size:1.18rem;font-weight:700;color:var(--rust);margin:28px 0 10px}
+p{margin-bottom:16px;text-align:justify}
+strong{color:var(--deep);font-weight:700}
+em{font-style:normal;color:var(--rust);font-weight:600}
+.eng{font-family:'Vazirmatn',sans-serif;direction:ltr;display:inline-block;font-size:.92em;color:var(--teal);font-weight:600}
+ul,ol{margin:0 26px 20px 0;padding-right:14px}
+li{margin-bottom:10px}
+ul li::marker{color:var(--gold)}
+ol li::marker{color:var(--gold);font-weight:700}
+/* ---------- Boxes ---------- */
+.box{border-radius:14px;padding:24px 26px;margin:28px 0;position:relative;box-shadow:var(--shadow);border:1px solid var(--line)}
+.box .box-title{font-weight:800;font-size:1.08rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.box .box-title .ic{font-size:1.3rem}
+.box.advisor{background:var(--advisor-bg);border-right:6px solid var(--advisor)}
+.box.advisor .box-title{color:var(--advisor)}
+.box.client{background:var(--client-bg);border-right:6px solid var(--client)}
+.box.client .box-title{color:var(--client)}
+.box.warn{background:var(--warn-bg);border-right:6px solid var(--warn)}
+.box.warn .box-title{color:var(--warn)}
+.box.note{background:var(--note-bg);border-right:6px solid var(--note)}
+.box.note .box-title{color:var(--note)}
+.box.key{background:linear-gradient(135deg,#fbf6e9,#f3ead2);border-right:6px solid var(--gold)}
+.box.key .box-title{color:var(--gold)}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+/* ---------- Dialogue ---------- */
+.dialogue{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:26px 0;box-shadow:var(--shadow)}
+.dialogue .turn{padding:12px 16px;margin:6px;border-radius:10px;line-height:1.9}
+.dialogue .adv{background:var(--advisor-bg);border-right:4px solid var(--advisor)}
+.dialogue .cli{background:var(--paper-2);border-right:4px solid var(--client)}
+.dialogue .who{font-weight:800;font-size:.85rem;display:block;margin-bottom:4px}
+.dialogue .adv .who{color:var(--advisor)}
+.dialogue .cli .who{color:var(--client)}
+/* ---------- Definition ---------- */
+.defn{background:#fff;border:1px dashed var(--gold);border-radius:12px;padding:18px 22px;margin:22px 0}
+.defn .term{font-weight:800;color:var(--deep);font-size:1.1rem;margin-bottom:6px;display:block}
+/* ---------- Table ---------- */
+.tbl-wrap{overflow-x:auto;margin:26px 0;border-radius:12px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:520px}
+th,td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:var(--deep);color:var(--paper);font-weight:700;font-size:.92rem}
+tr:nth-child(even) td{background:var(--paper)}
+td{font-size:.95rem}
+/* ---------- Case study ---------- */
+.case{background:linear-gradient(135deg,#fff,#f4f0e8);border:1px solid var(--line);border-radius:16px;padding:6px;margin:30px 0;box-shadow:var(--shadow);overflow:hidden}
+.case-head{background:var(--deep);color:var(--paper);padding:16px 22px;border-radius:12px;font-weight:800;font-size:1.12rem;display:flex;align-items:center;gap:12px}
+.case-head .badge{background:var(--gold);color:#1a2230;font-size:.78rem;padding:3px 12px;border-radius:20px}
+.case-body{padding:22px 24px}
+.case-body h5{color:var(--rust);font-weight:800;font-size:1.02rem;margin:18px 0 8px}
+.case-body h5:first-child{margin-top:0}
+/* ---------- Review ---------- */
+.review{background:#0f3d3e;color:#e9e3d6;border-radius:16px;padding:6px;margin:40px 0;box-shadow:var(--shadow)}
+.review-inner{padding:24px 26px}
+.review h4{color:var(--gold-soft);margin-top:24px}
+.review h4:first-child{margin-top:0}
+.review strong{color:#fff}
+.review .review-title{font-size:1.3rem;font-weight:900;color:var(--gold-soft);border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:14px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.review ul li::marker{color:var(--gold-soft)}
+.review .defn{background:rgba(255,255,255,.05);border-color:rgba(212,175,55,.4)}
+.review .defn .term{color:var(--gold-soft)}
+/* ---------- TOC ---------- */
+.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px 30px;margin:50px 0;box-shadow:var(--shadow)}
+.toc h2{color:var(--deep);font-size:1.7rem;margin-bottom:24px;text-align:center;padding-bottom:16px;border-bottom:2px solid var(--gold)}
+.toc h2::after{display:none}
+.toc ol{counter-reset:toc;list-style:none;margin:0;padding:0}
+.toc>ol>li{counter-increment:toc;margin-bottom:8px;border-bottom:1px dotted var(--line);padding-bottom:8px}
+.toc>ol>li>a{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.05rem;transition:.2s}
+.toc>ol>li>a::before{content:counter(toc);background:var(--deep);color:var(--paper);min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:.85rem;flex-shrink:0}
+.toc>ol>li>a:hover{color:var(--gold);padding-right:6px}
+.toc .desc{display:block;font-weight:400;font-size:.85rem;color:var(--ink-soft);margin:4px 0 0 44px}
+/* ---------- Exam ---------- */
+.exam{counter-reset:q}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:22px 0;box-shadow:var(--shadow)}
+.qcard .qnum{counter-increment:q;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#1a2230;width:34px;height:34px;border-radius:50%;font-weight:800;margin-left:10px}
+.qcard .qtext{font-weight:700;color:var(--deep);font-size:1.06rem;margin-bottom:14px}
+.qcard .opts{list-style:none;margin:0 0 14px;padding:0}
+.qcard .opts li{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 14px;margin-bottom:8px;cursor:pointer;transition:.2s}
+.qcard .opts li:hover{border-color:var(--gold);background:#fbf6e9}
+.qcard .reveal{background:none;border:1px solid var(--deep);color:var(--deep);font-family:inherit;font-weight:700;padding:7px 18px;border-radius:30px;cursor:pointer;font-size:.85rem;transition:.2s}
+.qcard .reveal:hover{background:var(--deep);color:var(--paper)}
+.qcard .answer{display:none;margin-top:16px;padding:16px 18px;background:var(--advisor-bg);border-right:5px solid var(--advisor);border-radius:10px;font-size:.95rem}
+.qcard .answer.show{display:block;animation:fade .4s}
+.qcard .answer .correct{font-weight:800;color:var(--deep);margin-bottom:8px}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+/* ---------- Misc ---------- */
+.divider{display:flex;align-items:center;gap:16px;margin:50px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.divider .di{color:var(--gold);font-size:1.4rem}
+.callout{font-size:1.25rem;font-weight:800;color:var(--deep);text-align:center;padding:30px;margin:36px 0;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);font-family:'Amiri',serif;line-height:1.9;background:linear-gradient(180deg,transparent,rgba(212,175,55,.06),transparent)}
+.progress{position:fixed;top:0;right:0;height:3px;background:var(--gold);z-index:300;width:0%}
+footer{background:#0c3334;color:#bdb6a7;text-align:center;padding:50px 22px;margin-top:60px;border-top:3px solid var(--gold)}
+footer .fbrand{color:var(--gold-soft);font-weight:800;font-size:1.2rem;margin-bottom:10px}
+footer p{text-align:center;font-size:.88rem}
+/* ---------- Print ---------- */
+@media print{
+  .topbar,.sidenav,.overlay,.scroll-cue,.progress,.menu-btn,.qcard .reveal{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .qcard .answer{display:block!important}
+  .hero{min-height:auto;color:#000;background:#fff}
+  .hero .crest,.hero .tag{color:#000}
+  .box,.case,.dialogue,.qcard,.toc{box-shadow:none;break-inside:avoid}
+  .review{background:#fff;color:#000;border:2px solid #000}
+  .review h4,.review-title,.review strong{color:#000}
+  a{color:#000;text-decoration:none}
+  .chapter{page-break-before:always}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .box,.case-body,.qcard{padding:18px}
+  h3{font-size:1.25rem}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> راهنمای جامع مشاوران مالی</div>
+  <button class="menu-btn" onclick="toggleNav()">☰ فهرست مطالب</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleNav()"></div>
+<nav class="sidenav" id="sidenav">
+  <button class="nav-close" onclick="toggleNav()">×</button>
+  <h3>فهرست فصل‌ها</h3>
+  <a href="#intro">مقدمه</a>
+  <a href="#toc">فهرست مطالب</a>
+  <a href="#ch1">فصل ۱ — چارچوب تحلیل نیازهای خانواده</a>
+  <a href="#ch2">فصل ۲ — حفاظت از درآمد</a>
+  <a href="#ch3">فصل ۳ — حفاظت از بدهی و وام مسکن</a>
+  <a href="#ch4">فصل ۴ — صندوق اضطراری</a>
+  <a href="#ch5">فصل ۵ — اهداف بزرگ مالی</a>
+  <a href="#ch6">فصل ۶ — برنامه‌ریزی بازنشستگی</a>
+  <a href="#ch7">فصل ۷ — بیمه عمر به‌عنوان دارایی</a>
+  <a href="#ch8">فصل ۸ — حفاظت از دارایی و انتقال ثروت</a>
+  <a href="#ch9">فصل ۹ — برنامه‌ریزی میراث</a>
+  <a href="#ch10">فصل ۱۰ — ابزارهای سرمایه‌گذاری</a>
+  <a href="#ch11">فصل ۱۱ — مهارت‌های گفت‌وگو و فروش اخلاقی</a>
+  <a href="#ch12">فصل ۱۲ — پس‌انداز تحصیل فرزندان (RESP)</a>
+  <a href="#ch13">فصل ۱۳ — حساب پس‌انداز اولین خانه (FHSA)</a>
+  <a href="#ch14">فصل ۱۴ — مستمری دولتی (CPP و OAS)</a>
+  <a href="#ch15">فصل ۱۵ — برنامه‌ریزی متخصصان شرکتی</a>
+  <a href="#ch16">فصل ۱۶ — مالیات و انحصار وراثت هنگام فوت</a>
+  <a href="#ch17">فصل ۱۷ — بیمه ازکارافتادگی و بیماری‌های خاص</a>
+  <a href="#ch18">فصل ۱۸ — انطباق و اخلاق حرفه‌ای</a>
+  <a href="#cases">فصل ۱۹ — مطالعات موردی</a>
+  <a href="#exam">آزمون پایانی</a>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="crest">راهنمای مشاوران مالی</div>
+  <h1>اصول جامع برنامه‌ریزی مالی<br>و حفاظت از خانواده</h1>
+  <p class="sub">کتاب آموزشی حرفه‌ای برای مشاوران مالی، مشاوران بیمه و برنامه‌ریزان ثروت — از پایه تا پیشرفته</p>
+  <span class="tag">یک منبع آموزشی مستقل و کاربردی برای ساختن گفت‌وگوی حرفه‌ای با مشتری</span>
+  <div class="scroll-cue">↓</div>
+</section>
+
+<div class="wrap">
+
+<!-- ============ INTRO ============ -->
+<section class="chapter" id="intro">
+  <span class="chapter-tag">پیش‌گفتار</span>
+  <h2>مقدمه: چرا این کتاب نوشته شد؟</h2>
+  <p class="lead">حرفه‌ی مشاوره‌ی مالی، پیش از آنکه حرفه‌ی فروش باشد، حرفه‌ی <strong>آموزش</strong> است. مشاور موفق کسی است که بتواند پیچیده‌ترین مفاهیم مالی را در یک گفت‌وگوی ساده، صادقانه و هدفمند به خانواده‌ها منتقل کند.</p>
+
+  <p>سال‌هاست که نهادهای ناظر و قانون‌گذار (Regulators) در صنعت مالی و بیمه، روزبه‌روز بیشتر بر کیفیت <strong>گفت‌وگوی مشاور با مشتری</strong> تمرکز می‌کنند. دیگر کافی نیست که یک محصول بیمه یا سرمایه‌گذاری فروخته شود؛ آنچه اهمیت دارد این است که مشاور بتواند نشان دهد یک <em>فرآیند تحلیل نیاز</em> منظم و حرفه‌ای را طی کرده و تمام جنبه‌های مالی خانواده را پوشش داده است.</p>
+
+  <p>این کتاب بر پایه‌ی یک اصل کهن و آزموده بنا شده است: <strong>خط زمانی (Timeline)</strong>. خط زمانی، نقشه‌ی کلی زندگی مالی هر فرد است؛ از امروز تا بازنشستگی و فراتر از آن. اما آنچه در این کتاب می‌آموزید، <em>گسترش و امتداد خط زمانی</em> است — یعنی همان گفت‌وگوهای عمیق، پرسش‌های کلیدی و راهکارهایی که در هر مرحله از زندگی مشتری باید مطرح شوند.</p>
+
+  <div class="box key">
+    <div class="box-title"><span class="ic">◆</span> فلسفه‌ی بنیادین این کتاب</div>
+    <p>هدف ما کمک به هر خانواده برای رسیدن به یک <strong>پایه‌ی مالی محکم (Financial Foundation)</strong> است، با پرداختن به نیازها در یک ترتیب درست و منطقی. این ترتیب عبارت است از:</p>
+    <p style="text-align:center;font-weight:800;color:var(--deep);font-size:1.1rem;margin-top:14px">حفاظت کن ← پس‌انداز کن ← رشد بده ← بازنشسته شو ← فراتر برو ← تکامل بده</p>
+    <p style="text-align:center;direction:ltr;font-size:.9rem;color:var(--teal);margin-top:6px">Protect → Save → Grow → Retire → Surpass → Evolve</p>
+  </div>
+
+  <p>شما لازم نیست همه‌ی این مراحل را هم‌زمان با مشتری طی کنید. اما باید بدانید که هر یک از این مراحل، بخشی از یک <strong>گفت‌وگوی کامل</strong> است که در طول زمان و در چند جلسه شکل می‌گیرد. مشاور حرفه‌ای، یک فروشنده‌ی تک‌محصولی نیست؛ او یک <strong>مشاور تمام‌عیار (Full-Blown Advisor)</strong> است که حفاظت، پس‌انداز، رشد ثروت، بازنشستگی و انتقال ثروت را به‌صورت یک بسته‌ی یکپارچه می‌بیند.</p>
+
+  <h3>این کتاب برای چه کسانی نوشته شده است؟</h3>
+  <ul>
+    <li><strong>مشاوران مالی تازه‌کار</strong> که می‌خواهند از همان ابتدا بر پایه‌ای درست بنا شوند.</li>
+    <li><strong>مشاوران بیمه</strong> که می‌خواهند فراتر از فروش بیمه، نقش مشاور جامع را ایفا کنند.</li>
+    <li><strong>برنامه‌ریزان مالی</strong> که به دنبال چارچوبی منظم برای گفت‌وگو با مشتری هستند.</li>
+    <li><strong>صاحبان کسب‌وکار و متخصصان</strong> (پزشکان، دندان‌پزشکان، مهندسان) که می‌خواهند مالیات و ثروت خود را بهتر مدیریت کنند.</li>
+    <li><strong>مصرف‌کنندگان عمومی</strong> که می‌خواهند سواد مالی خود را افزایش دهند.</li>
+  </ul>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> یک یادآوری مهم درباره‌ی شیوه‌ی یادگیری</div>
+    <p>نوشتن این مطالب کافی نیست. مشاور باید این گفت‌وگوها را آن‌قدر <strong>تمرین و تکرار</strong> کند که بخشی از عادت‌های حرفه‌ای او شوند. بهترین روش، تمرین دونفره (Two-by-Two) است: یک رهبر تیم، سه مشاور را دور خود جمع می‌کند و آن‌ها این گفت‌وگوها را با یکدیگر تمرین و ایفای نقش می‌کنند تا کلمات به‌راحتی از زبانشان جاری شود.</p>
+  </div>
+
+  <p>ما این کتاب را از <strong>پایه و بنیان</strong> می‌سازیم. از انتها شروع نمی‌کنیم؛ از ابتدا و از مفاهیم ساده آغاز می‌کنیم و گام‌به‌گام به مفاهیم پیشرفته می‌رسیم. در پنج سال آینده، شما را به جایگاه‌های بزرگی خواهیم رساند — اما این مسیر از همین صفحه‌ی اول آغاز می‌شود.</p>
+</section>
+
+<!-- ============ TOC ============ -->
+<section class="toc" id="toc">
+  <h2>فهرست مطالب</h2>
+  <ol>
+    <li><a href="#ch1">چارچوب تحلیل نیازهای خانواده <span class="desc">مدل گفت‌وگوی ساده با مشتری و هفت حوزه‌ی کلیدی</span></a></li>
+    <li><a href="#ch2">حفاظت از درآمد <span class="desc">بزرگ‌ترین دارایی شما درآمدتان است؛ پیش از رشد، آن را حفظ کنید</span></a></li>
+    <li><a href="#ch3">حفاظت از بدهی و وام مسکن <span class="desc">بیمه‌ی عمر مدت‌دار، استراتژی حفاظت از خانه و حذف بدهی</span></a></li>
+    <li><a href="#ch4">صندوق اضطراری <span class="desc">تبدیل بحران به یک ناراحتی کوچک و انتخاب ابزار درست پس‌انداز</span></a></li>
+    <li><a href="#ch5">اهداف بزرگ مالی <span class="desc">خرید خانه، تحصیل فرزندان، فرصت‌های کسب‌وکار</span></a></li>
+    <li><a href="#ch6">برنامه‌ریزی بازنشستگی <span class="desc">آیا پول شما به اندازه‌ی عمر شما دوام می‌آورد؟</span></a></li>
+    <li><a href="#ch7">بیمه‌ی عمر به‌عنوان دارایی <span class="desc">چگونه بیمه می‌تواند به یک دارایی کم‌هزینه و مالیات‌کارآمد تبدیل شود</span></a></li>
+    <li><a href="#ch8">حفاظت از دارایی و انتقال ثروت <span class="desc">نقدینگی برای املاک، هزینه‌های انتقال و واگذاری فرضی دارایی</span></a></li>
+    <li><a href="#ch9">برنامه‌ریزی میراث <span class="desc">چه چیزی از خود به‌جا می‌گذارید؟ ارث بدون مالیات</span></a></li>
+    <li><a href="#ch10">ابزارهای سرمایه‌گذاری <span class="desc">صندوق‌های مشترک، صندوق‌های تفکیک‌شده و انتخاب بهترین صندوق‌ها</span></a></li>
+    <li><a href="#ch11">مهارت‌های گفت‌وگو و فروش اخلاقی <span class="desc">پرسش‌های کشف نیاز، مدیریت اعتراض و فروش آموزشی</span></a></li>
+    <li><a href="#ch12">پس‌انداز تحصیل فرزندان (RESP) <span class="desc">کمک بلاعوض دولتی، رشد مالیات‌معوق و استراتژی برداشت</span></a></li>
+    <li><a href="#ch13">حساب پس‌انداز اولین خانه (FHSA) <span class="desc">ترکیب مزایای RRSP و TFSA برای خرید اولین خانه</span></a></li>
+    <li><a href="#ch14">مستمری دولتی و زمان‌بندی آن (CPP و OAS) <span class="desc">زود بگیرم یا دیر؟ استراتژی برداشت پلی</span></a></li>
+    <li><a href="#ch15">برنامه‌ریزی متخصصان شرکتی <span class="desc">پزشکان، دندان‌پزشکان و صاحبان کسب‌وکار، بیمه‌ی شرکتی و CDA</span></a></li>
+    <li><a href="#ch16">مالیات و انحصار وراثت هنگام فوت <span class="desc">مکانیک واگذاری فرضی، انحصار وراثت و راهکار نقدینگی</span></a></li>
+    <li><a href="#ch17">بیمه‌ی ازکارافتادگی و بیماری‌های خاص <span class="desc">حفاظت عمیق از درآمد در سنین کاری</span></a></li>
+    <li><a href="#ch18">انطباق، شناخت مشتری و اخلاق حرفه‌ای <span class="desc">KYC، KYP، مستندسازی و فروش اخلاقی</span></a></li>
+    <li><a href="#cases">مطالعات موردی جامع <span class="desc">سناریوهای واقعی از خانواده‌های جوان تا متخصصان شرکتی</span></a></li>
+    <li><a href="#exam">آزمون جامع پایانی <span class="desc">۲۵ پرسش چهارگزینه‌ای با پاسخ تشریحی</span></a></li>
+  </ol>
+</section>
+<!-- ============ CHAPTER 1 ============ -->
+<section class="chapter" id="ch1">
+  <span class="chapter-tag">فصل ۱</span>
+  <h2>چارچوب تحلیل نیازهای خانواده</h2>
+  <p class="lead">مدل گفت‌وگوی ساده‌ی مشاور با مشتری — نقشه‌ای که تمام مسیر مالی خانواده را روشن می‌کند.</p>
+
+  <p>پیش از آنکه وارد جزئیات هر محصول یا راهکار شویم، باید یک <strong>چارچوب کلی (Framework)</strong> در ذهن خود داشته باشیم. این چارچوب همان چیزی است که یک گفت‌وگوی پراکنده و آشفته را به یک <strong>مشاوره‌ی منظم و حرفه‌ای</strong> تبدیل می‌کند.</p>
+
+  <div class="defn">
+    <span class="term">چارچوب تحلیل نیازهای خانواده (Family Needs Analysis Framework)</span>
+    یک مدل ساختاریافته‌ی گفت‌وگو که به مشاور کمک می‌کند تمام نیازهای مالی یک خانواده را به ترتیب منطقی شناسایی کند و برای هر نیاز، پرسش‌های کشف‌کننده و راهکارهای مناسب ارائه دهد. این چارچوب، امتداد و گسترش «خط زمانی» است.
+  </div>
+
+  <h3>چرا این چارچوب وجود دارد؟</h3>
+  <p>تصور کنید پزشکی بدون معاینه‌ی منظم، فوراً برای بیمار دارو تجویز کند. این کار غیرحرفه‌ای و خطرناک است. در مشاوره‌ی مالی نیز همین‌طور است. بسیاری از مشاوران تازه‌کار تنها یک محصول (مثلاً بیمه) را می‌فروشند و بقیه‌ی نیازهای مالی خانواده را فراموش می‌کنند. آن‌ها <span class="eng">TFSA</span> را فراموش می‌کنند، <span class="eng">RRSP</span> را نادیده می‌گیرند و تنها به ثبت یک قرارداد بیمه و گرفتن امتیاز فروش بسنده می‌کنند.</p>
+
+  <p>چارچوب تحلیل نیاز، این فراموشی را غیرممکن می‌کند. این چارچوب تمام مسیر را در ذهن مشاور <strong>توالی‌بندی و سازمان‌دهی</strong> می‌کند تا هیچ حوزه‌ای از قلم نیفتد.</p>
+
+  <h3>هفت حوزه‌ی کلیدی گفت‌وگو</h3>
+  <p>هر گفت‌وگوی کامل با مشتری باید این هفت حوزه را پوشش دهد. هر حوزه، یک فصل از این کتاب است:</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>حوزه</th><th>پرسش محوری</th><th>راهکار اصلی</th></tr></thead>
+      <tbody>
+        <tr><td>۱</td><td>حفاظت از درآمد</td><td>اگر درآمدتان فردا قطع شود چه می‌شود؟</td><td>بیمه عمر، بیمه ازکارافتادگی، بیمه بیماری‌های خاص</td></tr>
+        <tr><td>۲</td><td>حفاظت از بدهی</td><td>آیا خانواده‌تان می‌تواند بدون درآمد شما خانه را حفظ کند؟</td><td>بیمه عمر مدت‌دار (Term)</td></tr>
+        <tr><td>۳</td><td>صندوق اضطراری</td><td>اگر شغلتان را از دست بدهید چند ماه دوام می‌آورید؟</td><td>حساب پس‌انداز، بخشی از TFSA</td></tr>
+        <tr><td>۴</td><td>اهداف بزرگ مالی</td><td>برای چه چیزی پس‌انداز می‌کنید؟</td><td>TFSA، RRSP، برنامه‌های سرمایه‌گذاری</td></tr>
+        <tr><td>۵</td><td>بازنشستگی</td><td>آیا پول شما به اندازه‌ی عمر شما دوام می‌آورد؟</td><td>RRSP، TFSA، صندوق تفکیک‌شده، مستمری</td></tr>
+        <tr><td>۶</td><td>بیمه به‌عنوان دارایی</td><td>آیا بیمه‌ی شما می‌تواند به یک دارایی تبدیل شود؟</td><td>بیمه عمر دائمی (Permanent)</td></tr>
+        <tr><td>۷</td><td>برنامه‌ریزی میراث</td><td>چه چیزی از خود به‌جا می‌گذارید؟</td><td>بیمه عمر، تراست (Trust)، برنامه‌ریزی ذی‌نفعان</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> یادداشت مشاور</div>
+    <p>این جدول را حفظ کنید، اما <strong>هرگز آن را مثل یک پرسش‌نامه‌ی خشک</strong> برای مشتری نخوانید. این چارچوب باید چنان درونی شما شود که در حین گفت‌وگوی طبیعی، به‌صورت خودکار همه‌ی این حوزه‌ها را پوشش دهید. مشتری نباید احساس کند بازجویی می‌شود؛ او باید احساس کند با یک متخصص دلسوز صحبت می‌کند.</p>
+  </div>
+
+  <h3>تشبیه ماشین و لوازم جانبی</h3>
+  <p>برای درک اینکه چه چیزی «اصلی» و چه چیزی «فرعی» است، یک تشبیه ساده داریم. وقتی ماشین می‌خرید، برخی چیزها <strong>لوازم جانبی (Accessories)</strong> هستند و برخی چیزها <strong>ضروری</strong>:</p>
+  <ul>
+    <li><strong>اجزای ضروری:</strong> موتور، لاستیک، درها، شیشه‌ی جلو. بدون این‌ها ماشین کار نمی‌کند. در کسب‌وکار ما، این‌ها معادل حفاظت، پس‌انداز، رشد و بازنشستگی هستند.</li>
+    <li><strong>لوازم جانبی:</strong> ارجاع وام مسکن (Mortgage Referral)، بیمه‌ی حیوانات خانگی (Pet Insurance)، بیمه‌ی کسب‌وکار. این‌ها خوب هستند اما اصل کار نیستند.</li>
+  </ul>
+  <p>کل خط اصلی کاری ما این است: <strong>حفاظت از خانواده، همراه با پس‌انداز، رشد و بازنشستگی</strong>. لوازم جانبی، فقط مکمل این هسته‌ی اصلی هستند.</p>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>چارچوب تحلیل نیاز، گسترش و امتداد «خط زمانی» است.</li>
+        <li>ترتیب درست: حفاظت ← پس‌انداز ← رشد ← بازنشستگی ← فراتر رفتن ← تکامل.</li>
+        <li>هفت حوزه‌ی کلیدی، هرگز نباید فراموش شوند.</li>
+        <li>مشاور حرفه‌ای، یک فروشنده‌ی تک‌محصولی نیست؛ یک مشاور جامع است.</li>
+      </ul>
+      <h4>پرسش‌های بحث</h4>
+      <ul>
+        <li>کدام‌یک از هفت حوزه را در گفت‌وگوهای فعلی خود بیشتر فراموش می‌کنید؟</li>
+        <li>چگونه می‌توانید این چارچوب را بدون «پرسش‌نامه‌ای شدن» در گفت‌وگو بگنجانید؟</li>
+      </ul>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>فروش تنها یک محصول و فراموش‌کردن بقیه‌ی نیازها.</li>
+        <li>پریدن به انتهای مسیر بدون ساختن پایه.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 2 ============ -->
+<section class="chapter" id="ch2">
+  <span class="chapter-tag">فصل ۲</span>
+  <h2>حفاظت از درآمد</h2>
+  <p class="lead">بزرگ‌ترین دارایی شما درآمدتان است. پیش از آنکه ثروت بسازیم، باید از آن محافظت کنیم.</p>
+
+  <p>اولین و بنیادی‌ترین حوزه در چارچوب ما، <strong>حفاظت از درآمد (Income Protection)</strong> است. چرا این حوزه اول است؟ زیرا تمام چیزهای دیگر — هر سرمایه‌گذاری، هر پس‌اندازی — بر پایه‌ی درآمد بنا شده است.</p>
+
+  <div class="callout">«هر سرمایه‌گذاری یا از پس‌انداز فرد می‌آید یا از درآمد فرد.<br>اگر آن درآمد محافظت‌نشده باشد، در نهایت ممکن است همه‌چیز فرو بریزد.»</div>
+
+  <h3>چرا حفاظت از درآمد در اولویت است؟</h3>
+  <p>تصور کنید فردی بیست یا سی سال کار می‌کند و ناگهان درآمدش قطع می‌شود — به دلیل اخراج، بیماری یا حادثه. در این لحظه، تمام برنامه‌های مالی او در معرض خطر قرار می‌گیرد. به همین دلیل، <strong>پیش از بحث درباره‌ی هر سرمایه‌گذاری، هر مشاوری باید موضوع حفاظت از درآمد را مطرح کند.</strong></p>
+
+  <p>درآمد ما در برابر سه خطر اصلی آسیب‌پذیر است:</p>
+  <ol>
+    <li><strong>وقفه‌ی شغلی (Job Interruption):</strong> از دست دادن شغل.</li>
+    <li><strong>ازکارافتادگی یا بیماری (Disability or Sickness):</strong> ناتوانی در کار به دلیل مشکل سلامتی.</li>
+    <li><strong>فوت ناگهانی (Passing Away Unexpectedly):</strong> از دست رفتن نان‌آور خانواده.</li>
+  </ol>
+
+  <h3>پرسش‌های کلیدی کشف نیاز</h3>
+  <p>این پرسش‌ها، قلب گفت‌وگوی شما در این حوزه هستند. آن‌ها را تمرین کنید تا طبیعی به نظر برسند:</p>
+
+  <div class="box client">
+    <div class="box-title"><span class="ic">?</span> پرسش‌های کلیدی برای مشتری</div>
+    <ul>
+      <li>«آیا تا به حال به این فکر کرده‌اید که اگر همین حالا، پشت همین میز، بیمار شوید، خانواده‌تان چند وقت می‌تواند از نظر مالی دوام بیاورد؟»</li>
+      <li>«اگر به‌طور ناگهانی از دنیا بروید، چه کسی جایگزین درآمد شما خواهد شد؟»</li>
+      <li>«اگر شغلتان را از دست بدهید، چند ماه هزینه‌ی زندگی را پس‌انداز کرده‌اید؟»</li>
+    </ul>
+  </div>
+
+  <h3>راهکارها: چهار لایه‌ی حفاظت</h3>
+  <p>برای هر یک از خطرها، یک راهکار مشخص وجود دارد. به این مجموعه، <strong>لایه‌های حفاظت (Protect)</strong> می‌گوییم:</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>خطر</th><th>راهکار حفاظتی</th><th>چه چیزی را حفظ می‌کند؟</th></tr></thead>
+      <tbody>
+        <tr><td>از دست دادن شغل</td><td>صندوق اضطراری (Emergency Fund)</td><td>تداوم زندگی در دوران بیکاری</td></tr>
+        <tr><td>ازکارافتادگی</td><td>بیمه‌ی ازکارافتادگی (Disability Insurance)</td><td>پایداری و ثبات حرفه و درآمد</td></tr>
+        <tr><td>بیماری شدید</td><td>بیمه‌ی بیماری‌های خاص (Critical Illness)</td><td>پوشش هزینه‌های درمان و جبران درآمد</td></tr>
+        <tr><td>فوت</td><td>بیمه‌ی عمر (Life Insurance)</td><td>جایگزینی درآمد برای خانواده</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> دیدگاه پیشرفته: ثبت گفت‌وگو</div>
+    <p>هر بار که با مشتری صحبت می‌کنید، <strong>یادداشت بردارید</strong>. آنچه مطرح کردید، راهکارهایی که پیشنهاد دادید و تصمیم مشتری را ثبت کنید. مهم نیست که مشتری در آن لحظه اقدامی کند یا نه؛ مهم این است که شما به‌عنوان مشاور حرفه‌ای، تمام حوزه‌ها را پوشش داده‌اید و مستندات آن موجود است. این همان چیزی است که نهادهای ناظر به آن اهمیت می‌دهند.</p>
+  </div>
+
+  <h3>پیام نهایی به مشتری</h3>
+  <div class="dialogue">
+    <div class="turn adv"><span class="who">مشاور</span>«ببینید، درآمد شما بزرگ‌ترین دارایی شماست. پیش از آنکه ثروت بسازیم، باید از آن محافظت کنیم.»</div>
+  </div>
+
+  <h3>کالبدشکافی کامل مفهوم حفاظت از درآمد</h3>
+  <p>برای آنکه این مفهوم را به‌طور کامل در اختیار بگیرید، آن را از یازده زاویه بررسی می‌کنیم:</p>
+
+  <h4>۱. مفهوم چیست؟</h4>
+  <p>حفاظت از درآمد یعنی ایجاد یک سپر مالی که اگر جریان درآمد فرد به هر دلیلی قطع شد، خانواده بتواند به زندگی عادی خود ادامه دهد. این سپر ترکیبی از صندوق اضطراری و انواع بیمه است.</p>
+  <h4>۲. چرا وجود دارد؟</h4>
+  <p>زیرا درآمد، تنها موتور محرک تمام برنامه‌های مالی است. خانه، پس‌انداز، تحصیل فرزندان و بازنشستگی — همه از درآمد تغذیه می‌شوند. اگر این موتور خاموش شود، همه‌چیز متوقف می‌شود.</p>
+  <h4>۳. چگونه کار می‌کند؟</h4>
+  <p>هر خطر با یک ابزار خنثی می‌شود: بیکاری با صندوق اضطراری، ازکارافتادگی با بیمه‌ی ازکارافتادگی که درصدی از حقوق را جایگزین می‌کند، بیماری شدید با مبلغ یکجای بیمه‌ی بیماری‌های خاص، و فوت با مزیت فوت بیمه‌ی عمر.</p>
+  <h4>۴. مزایا</h4>
+  <p>آرامش خاطر، حفظ سبک زندگی خانواده، جلوگیری از فروش اجباری دارایی‌ها و حفظ استقلال مالی بازماندگان.</p>
+  <h4>۵. ریسک‌ها و ۶. محدودیت‌ها</h4>
+  <p>هر بیمه شرایط و استثنائاتی دارد؛ پوشش‌ها سقف دارند و برخی بیماری‌های از پیش‌موجود ممکن است مستثنا شوند. مشاور باید این محدودیت‌ها را صادقانه توضیح دهد.</p>
+  <h4>۷. کاربردهای واقعی</h4>
+  <p>از یک کارمند جوان تا یک صاحب کسب‌وکار، هر کسی که دیگران به درآمد او وابسته‌اند به این حفاظت نیاز دارد.</p>
+
+  <h4>سوءتفاهم‌های رایج</h4>
+  <p><strong>سوءتفاهم:</strong> «من جوان و سالم هستم، به بیمه نیازی ندارم.» — اما خطرها (حادثه، بیماری ناگهانی) سن نمی‌شناسند و دقیقاً در سنین جوانی، هزینه‌ی بیمه کمتر و خانواده آسیب‌پذیرتر است.</p>
+  <p><strong>سوءتفاهم:</strong> «بیمه‌ی ازکارافتادگی و عمر یکی هستند.» — خیر. بیمه‌ی عمر برای فوت است، بیمه‌ی ازکارافتادگی برای زمانی که فرد زنده اما ناتوان از کار است، و بیمه‌ی بیماری‌های خاص یک مبلغ یکجا برای مقابله با بیماری جدی می‌پردازد.</p>
+  <p><strong>سوءتفاهم:</strong> «کارفرمای من بیمه دارد، پس کافی است.» — پوشش کارفرما معمولاً محدود است و با ترک شغل از بین می‌رود؛ پوشش شخصی همراه فرد می‌ماند.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>چه میزان پوشش بیمه‌ی عمر لازم است؟</strong> یک قاعده‌ی سرانگشتی، ۱۰ تا ۱۵ برابر درآمد سالانه است، اما عدد دقیق به بدهی‌ها، تعداد افراد تحت تکفل و اهداف خانواده بستگی دارد.</p>
+    <p><strong>آیا بیمه‌ی بیماری‌های خاص با وجود بیمه‌ی درمان لازم است؟</strong> بله. بیمه‌ی درمان هزینه‌ی پزشکی را پوشش می‌دهد، اما بیمه‌ی بیماری‌های خاص یک مبلغ نقدی آزاد می‌دهد که می‌تواند صرف جبران درآمد ازدست‌رفته یا هزینه‌های جانبی شود.</p>
+    <p><strong>اگر هیچ اتفاقی نیفتد، آیا پول حق‌بیمه هدر می‌رود؟</strong> حق‌بیمه، هزینه‌ی آرامش خاطر و انتقال ریسک است؛ مانند کمربند ایمنی که نبستن آن در نبود تصادف «هدر» محسوب نمی‌شود.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>هدف شما فروش بیمه نیست؛ هدف، روشن‌کردن یک واقعیت پنهان برای مشتری است. وقتی مشتری خودش متوجه شکاف می‌شود، تصمیم می‌گیرد. همیشه از سؤال شروع کنید، نه از محصول.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>مشتری اغلب نمی‌داند که درآمدش یک «دارایی» است. وقتی این چارچوب ذهنی به او داده می‌شود، نگاهش از «هزینه‌ی بیمه» به «حفاظت از بزرگ‌ترین سرمایه‌ام» تغییر می‌کند.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۲</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>درآمد، بزرگ‌ترین دارایی هر فرد و پایه‌ی همه‌ی برنامه‌های مالی است.</li>
+        <li>سه خطر اصلی: وقفه‌ی شغلی، ازکارافتادگی، فوت ناگهانی.</li>
+        <li>حفاظت از درآمد همیشه پیش از بحث سرمایه‌گذاری مطرح می‌شود.</li>
+      </ul>
+      <h4>تعاریف مهم</h4>
+      <div class="defn"><span class="term">بیمه ازکارافتادگی (Disability Insurance)</span> بیمه‌ای که در صورت ناتوانی فرد از کار به دلیل بیماری یا حادثه، بخشی از درآمد او را جایگزین می‌کند.</div>
+      <div class="defn"><span class="term">بیمه بیماری‌های خاص (Critical Illness Insurance)</span> بیمه‌ای که در صورت تشخیص یک بیماری جدی (مانند سرطان یا سکته)، یک مبلغ یکجا به بیمه‌شده می‌پردازد.</div>
+      <h4>پرسش‌های بحث</h4>
+      <ul>
+        <li>چرا حفاظت از درآمد باید پیش از سرمایه‌گذاری مطرح شود؟</li>
+        <li>کدام‌یک از سه پرسش کلیدی برای شما طبیعی‌تر است؟</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 3 ============ -->
+<section class="chapter" id="ch3">
+  <span class="chapter-tag">فصل ۳</span>
+  <h2>حفاظت از بدهی و وام مسکن</h2>
+  <p class="lead">شما خانه را بیمه نمی‌کنید چون بانک را دوست دارید؛ خانه را بیمه می‌کنید چون خانواده‌ای را که در آن زندگی می‌کند دوست دارید.</p>
+
+  <p>دومین حوزه‌ی حفاظت، <strong>حفاظت از بدهی (Debt Protection)</strong> است. بسیاری از خانواده‌ها وام مسکن (Mortgage) دارند، خانه‌ی خود را به‌طور کامل مالک نیستند، کارت‌های اعتباری و وام‌های کسب‌وکار دارند. پرسش این است: اگر اتفاقی برای شما بیفتد، چه بر سر این بدهی‌ها می‌آید؟</p>
+
+  <h3>پرسش‌های کلیدی</h3>
+  <div class="box client">
+    <div class="box-title"><span class="ic">?</span> پرسش‌های کلیدی برای مشتری</div>
+    <ul>
+      <li>«در حال حاضر چه میزان بدهی دارید؟»</li>
+      <li>«آیا خانواده‌تان می‌تواند بدون درآمد شما، خانه را حفظ کند؟»</li>
+      <li>«آیا این بدهی به باری بر دوش همسر یا فرزندانتان تبدیل خواهد شد؟»</li>
+    </ul>
+  </div>
+
+  <h3>یک سوءتفاهم خطرناک: «بدهی من با من می‌میرد»</h3>
+  <p>برخی افراد می‌گویند: «وقتی بمیرم، بدهی‌ام هم با من می‌میرد.» این تصور <strong>کاملاً اشتباه</strong> است. بیایید ببینیم در واقعیت چه اتفاقی می‌افتد:</p>
+
+  <p>هنگام فوت، نه‌تنها <strong>دارایی‌ها</strong> به نسل بعد منتقل می‌شوند، بلکه <strong>بدهی‌ها</strong> نیز به <strong>ماترک (Estate)</strong> منتقل می‌شوند. طلبکاران می‌توانند از ماترک شما طلب خود را وصول کنند. به‌عبارت دیگر، شما زندگی‌تان را به ماترک واگذار می‌کنید و ماترک، دارایی‌های شما را در اختیار دارد — اما طلبکاران نیز در صف هستند.</p>
+
+  <div class="box warn">
+    <div class="box-title"><span class="ic">⚠</span> هشدار: تست ۹۰ روزه‌ی بانک</div>
+    <p>این یکی از مهم‌ترین مفاهیمی است که هر مشاور باید بداند. فرض کنید زن و شوهری در خانه‌ای با وام مسکن یک‌میلیون‌دلاری زندگی می‌کنند. این وام بر اساس <strong>درآمد ترکیبی هر دو نفر</strong> تأیید شده است.</p>
+    <p>حالا اگر یکی از آن‌ها فوت کند، بانک ظرف حدود <strong>۹۰ روز</strong> وضعیت را بازارزیابی می‌کند. بانک بررسی می‌کند که آیا بازمانده، به‌تنهایی واجد شرایط حمل این بار بدهی هست یا نه. مهم نیست درآمد کدام‌یک بالاتر بوده — گاهی درآمد زن بالاتر است و گاهی مرد. وقتی یکی از این دو درآمد حذف شود، بانک دو گزینه پیش پای بازمانده می‌گذارد:</p>
+    <ol>
+      <li><strong>پرداخت یک مبلغ یکجا (Lump Sum)</strong> برای کاهش وام تا حدی که با یک درآمد قابل حمل باشد.</li>
+      <li><strong>فراخوان وام (Call the Loan)</strong> — یعنی بازمانده مجبور به فروش خانه می‌شود.</li>
+    </ol>
+  </div>
+
+  <h3>راهکار: بیمه‌ی عمر مدت‌دار</h3>
+  <p>راهکار اصلی برای حفاظت از بدهی، <strong>بیمه‌ی عمر مدت‌دار (Term Life Insurance)</strong> است. چرا مدت‌دار؟ زیرا بدهی، <em>موقت</em> است. وام مسکن معمولاً طی ۲۵ سال صفر می‌شود و معمولاً افراد تا حدود ۶۵ سالگی درآمد دارند. بنابراین بیمه‌ی حفاظت از درآمد و بدهی نیز می‌تواند تا ۶۵ سالگی (زمان بازنشستگی) تنظیم شود.</p>
+
+  <div class="defn">
+    <span class="term">بیمه عمر مدت‌دار (Term Life Insurance)</span>
+    بیمه‌ای که برای یک دوره‌ی مشخص (مثلاً تا سن ۶۵ سالگی یا برای ۲۰ سال) پوشش می‌دهد و هزینه‌ی آن نسبت به بیمه‌ی دائمی بسیار کمتر است. مناسب برای پوشش نیازهای موقت مانند وام مسکن و حفاظت از درآمد دوران کار.
+  </div>
+
+  <h4>راهکارهای تخصصی این حوزه</h4>
+  <ul>
+    <li><strong>استراتژی حفاظت از وام مسکن (Mortgage Protection Strategy)</strong> که همراه با بیمه‌ی مدت‌دار ارائه می‌شود.</li>
+    <li><strong>برنامه‌ی حذف بدهی (Debt Elimination Plan)</strong> برای از بین بردن سیستماتیک بدهی‌ها.</li>
+  </ul>
+
+  <h3>پیام نهایی به مشتری</h3>
+  <div class="dialogue">
+    <div class="turn adv"><span class="who">مشاور</span>«شما خانه را بیمه نمی‌کنید چون بانک را دوست دارید. شما خانه را بیمه می‌کنید چون خانواده‌ای را که در آن زندگی می‌کند دوست دارید.»</div>
+  </div>
+
+  <h3>گفت‌وگوی نمونه: توضیح تست ۹۰ روزه</h3>
+  <div class="dialogue">
+    <div class="turn cli"><span class="who">مشتری</span>«ما هر دو کار می‌کنیم و قسط خانه را راحت می‌دهیم. چرا باید نگران باشیم؟»</div>
+    <div class="turn adv"><span class="who">مشاور</span>«سؤال خیلی خوبی است. اجازه بدهید یک نکته را روشن کنم. وام شما بر اساس مجموع دو درآمد تأیید شده. اگر — خدای ناکرده — یکی از شما نباشد، بانک ظرف حدود سه ماه دوباره پرونده را بررسی می‌کند. سؤال بانک این است: آیا فرد بازمانده به‌تنهایی توان این قسط را دارد؟»</div>
+    <div class="turn cli"><span class="who">مشتری</span>«و اگر نداشته باشد؟»</div>
+    <div class="turn adv"><span class="who">مشاور</span>«آنگاه بانک یا یک مبلغ یکجا می‌خواهد تا وام کم شود، یا کل وام را فرامی‌خواند که یعنی فروش خانه. هدف ما این است که خانواده در بدترین لحظه، خانه‌اش را هم از دست ندهد. اینجاست که بیمه‌ی مدت‌دار وارد می‌شود.»</div>
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>چرا مدت‌دار و نه دائمی برای وام؟</strong> چون نیاز موقت است؛ با تمام‌شدن وام، نیاز هم پایان می‌یابد. بیمه‌ی مدت‌دار همان پوشش را با هزینه‌ی بسیار کمتر می‌دهد.</p>
+    <p><strong>اگر وام را زودتر تسویه کنم چه؟</strong> می‌توانید پوشش را کاهش دهید یا برای اهداف دیگر (حفاظت از درآمد) نگه دارید؛ انعطاف وجود دارد.</p>
+    <p><strong>آیا کارت اعتباری و وام خودرو هم باید پوشش داده شوند؟</strong> بله، تمام بدهی‌هایی که می‌توانند به بار بازماندگان تبدیل شوند در محاسبه‌ی پوشش لحاظ می‌شوند.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>این گفت‌وگو را با هم‌تیمی‌های خود به‌صورت دونفره تمرین کنید تا کلمات روان شوند. مفهوم تست ۹۰ روزه قدرتمند است، اما تنها وقتی اثر می‌گذارد که آرام، دلسوزانه و بدون ترساندن بیان شود.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>بیشتر مشتریان هرگز به این فکر نکرده‌اند که بدهی پس از فوت ادامه می‌یابد. این آگاهی، احساس مسئولیت آن‌ها نسبت به خانواده را فعال می‌کند — نه از سر ترس، بلکه از سر عشق.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۳</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>بدهی با فوت از بین نمی‌رود؛ به ماترک منتقل می‌شود و طلبکاران از آن وصول می‌کنند.</li>
+        <li>تست ۹۰ روزه‌ی بانک می‌تواند بازمانده را مجبور به فروش خانه کند.</li>
+        <li>بدهی موقت است، پس بیمه‌ی مدت‌دار راهکار درست آن است.</li>
+      </ul>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>این باور غلط که «بدهی با من می‌میرد».</li>
+        <li>استفاده از بیمه‌ی گران دائمی برای پوششی که موقت است.</li>
+      </ul>
+      <h4>پرسش‌های بحث</h4>
+      <ul>
+        <li>چگونه مفهوم تست ۹۰ روزه را به زبان ساده برای مشتری توضیح می‌دهید؟</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 4 ============ -->
+<section class="chapter" id="ch4">
+  <span class="chapter-tag">فصل ۴</span>
+  <h2>صندوق اضطراری</h2>
+  <p class="lead">یک صندوق اضطراری، بحران را به یک ناراحتی کوچک تبدیل می‌کند.</p>
+
+  <p>سومین حوزه، آمادگی برای <strong>غافلگیری‌های زندگی</strong> است. هر از گاهی، اتفاقاتی پیش می‌آید که برنامه‌ریزی‌نشده هستند: از دست دادن شغل، مشکلات سلامتی، تعمیرات بزرگ یا خرابی لوازم خانگی، و هزینه‌های غیرمنتظره.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> یک مثال واقعی</div>
+    <p>وقتی فرزند به سن ۱۶، ۱۷ یا ۱۸ سالگی می‌رسد، اولین کاری که می‌کند گرفتن گواهی‌نامه است. سپس ماشین پدر و مادر را برمی‌دارد و ناگهان یک جریمه‌ی دوهزاردلاری از راه می‌رسد، یا ماشین توقیف می‌شود. گاهی ماجرا جدی‌تر می‌شود — جریمه‌ای ده‌هزاردلاری، نیاز به وکیل با هزینه‌ی دو تا سه هزار دلار، و هزینه‌های دیگر. این‌ها <strong>هزینه‌های غیرمنتظره</strong> هستند که برای تأمین آن‌ها به پول نیاز است.</p>
+  </div>
+
+  <h3>هدف: سه تا شش ماه (و بهتر، یک سال)</h3>
+  <p>چقدر باید در صندوق اضطراری داشته باشیم؟ <strong>هدف، سه تا شش ماه هزینه‌ی زندگی است</strong>. اما بهترین حالت، شش ماه تا یک سال هزینه است. این پشتوانه به خانواده اجازه می‌دهد در برابر غافلگیری‌ها ایستادگی کند.</p>
+
+  <h3>پرسش کلیدی</h3>
+  <div class="dialogue">
+    <div class="turn adv"><span class="who">مشاور</span>«چگونه برای غافلگیری‌های زندگی آماده می‌شوید — از دست دادن شغل، بیماری، یا هزینه‌های غیرمنتظره؟»</div>
+  </div>
+
+  <h3>کدام ابزار برای صندوق اضطراری؟</h3>
+  <p>این بخش، یکی از مهم‌ترین مباحث استراتژیک است. مشاور باید دقیقاً بداند کدام <strong>ابزار پس‌انداز (Saving Vehicle)</strong> برای این منظور مناسب است.</p>
+
+  <div class="box warn">
+    <div class="box-title"><span class="ic">⚠</span> هشدار مهم: تمام فضای TFSA را برای صندوق اضطراری مصرف نکنید</div>
+    <p>این یک اشتباه رایج است. وقتی پول صندوق اضطراری را در حساب <span class="eng">TFSA</span> می‌گذارید، این پول باید بسیار کوتاه‌مدت و نقدشونده باشد و نمی‌تواند رشد بالایی داشته باشد. شما نمی‌خواهید کل فضای ارزشمند و <strong>معاف از مالیات</strong> TFSA خود را با یک سرمایه‌گذاری کم‌بازده اشغال کنید.</p>
+    <p>راهکار درست: <strong>بخشی</strong> از فضای TFSA را برای صندوق اضطراری اختصاص دهید و باقی فضای آن را برای <strong>سرمایه‌گذاری‌های پررشد و معاف از مالیات</strong> نگه دارید.</p>
+  </div>
+
+  <h3>چرا TFSA بهتر از حساب پس‌انداز پربهره است؟</h3>
+  <p>یک گزینه، <strong>حساب پس‌انداز با بهره‌ی بالا (High Interest Savings Account)</strong> است. اما مشکل اینجاست که بهره‌ی این حساب، <strong>۱۰۰٪ به‌عنوان درآمد مشمول مالیات</strong> می‌شود. در حالی‌که اگر همان پول را در TFSA بگذارید، رشد و بهره‌ی آن کاملاً <strong>معاف از مالیات</strong> است.</p>
+
+  <p>قاعده‌ی طلایی: <strong>ابتدا محیط معاف از مالیات را پر کنید.</strong> اگر فضای TFSA دارید، چرا پول را جایی بگذارید که مالیات بدهید، در حالی‌که می‌توانید جایی بگذارید که معاف از مالیات باشد؟</p>
+
+  <div class="box warn">
+    <div class="box-title"><span class="ic">⚠</span> هرگز از RRSP برای صندوق اضطراری استفاده نکنید</div>
+    <p>حساب <span class="eng">RRSP</span> برای صندوق اضطراری مناسب نیست. برداشت از RRSP کاملاً مشمول مالیات است (در پله‌های ۱۰، ۱۵ و ۲۰ درصد و بیشتر). راهکار درست، قرار دادن <strong>سرمایه‌گذاری‌های پررشد در RRSP</strong> و نگه‌داشتن نقدینگی اضطراری در TFSA یا حساب پس‌انداز است.</p>
+  </div>
+
+  <h3>تخصیص هوشمندانه‌ی دارایی</h3>
+  <p>اصل کلیدی این است: <strong>تخصیص (Allocation)</strong>. ابزار پررشد و معاف از مالیات را برای رشد بلندمدت نگه دارید و نقدینگی کوتاه‌مدت را در ابزار مناسب آن قرار دهید. این تفکیک هوشمندانه، تفاوت بین یک برنامه‌ی مالی متوسط و یک برنامه‌ی مالی حرفه‌ای است.</p>
+
+  <h3>پیام نهایی به مشتری</h3>
+  <div class="dialogue">
+    <div class="turn adv"><span class="who">مشاور</span>«یک صندوق اضطراری، بحران را به یک ناراحتی کوچک تبدیل می‌کند. پرداخت چهار، پنج هزار دلار برای جریمه و وکیل، ناخوشایند است — اما اگر پولی برای آن نباشد، به یک بحران تبدیل می‌شود.»</div>
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>صندوق اضطراری را کجا نگه دارم؟</strong> در یک محیط نقدشونده و کم‌نوسان: بخشی از TFSA با سرمایه‌گذاری محافظه‌کارانه یا حساب پس‌انداز. هدف، دسترسی سریع است، نه رشد بالا.</p>
+    <p><strong>چقدر باید کنار بگذارم؟</strong> ۳ تا ۶ ماه هزینه برای شروع، و در حالت ایده‌آل تا یک سال هزینه‌ی زندگی.</p>
+    <p><strong>تفاوت صندوق اضطراری با پس‌انداز هدف‌دار چیست؟</strong> صندوق اضطراری برای رویدادهای پیش‌بینی‌نشده است؛ پس‌انداز هدف‌دار (مانند خرید خانه) جداگانه نگه‌داری می‌شود تا با هم مخلوط نشوند.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>اینجا جایی است که دانش تخصیص دارایی شما می‌درخشد. مشتری را آموزش دهید که «کجا گذاشتن پول» به‌اندازه‌ی «چقدر پس‌انداز کردن» اهمیت دارد. اصل طلایی را تکرار کنید: ابتدا محیط معاف از مالیات را هوشمندانه پر کنید.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>مشتری اغلب فکر می‌کند «پس‌انداز در بانک» کافی است. وقتی متوجه می‌شود که بهره‌ی بانک مالیات دارد ولی رشد TFSA معاف است، انگیزه‌ی تازه‌ای برای جابه‌جایی هوشمندانه‌ی پول پیدا می‌کند.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۴</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>هدف صندوق اضطراری: ۳ تا ۶ ماه (بهتر: ۶ ماه تا ۱ سال) هزینه‌ی زندگی.</li>
+        <li>تمام فضای TFSA را با پول کم‌بازده‌ی اضطراری اشغال نکنید.</li>
+        <li>بهره‌ی حساب پس‌انداز ۱۰۰٪ مشمول مالیات است؛ TFSA معاف از مالیات.</li>
+        <li>هرگز از RRSP برای صندوق اضطراری استفاده نکنید.</li>
+      </ul>
+      <h4>تعاریف مهم</h4>
+      <div class="defn"><span class="term">حساب پس‌انداز معاف از مالیات — TFSA (Tax-Free Savings Account)</span> حسابی که رشد و برداشت از آن کاملاً معاف از مالیات است و فضای ارزشمندی برای رشد بلندمدت فراهم می‌کند.</div>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>اشغال کامل TFSA با سرمایه‌گذاری کم‌بازده.</li>
+        <li>استفاده از RRSP به‌عنوان صندوق اضطراری.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 5 ============ -->
+<section class="chapter" id="ch5">
+  <span class="chapter-tag">فصل ۵</span>
+  <h2>اهداف بزرگ مالی</h2>
+  <p class="lead">برای چه چیزی پس‌انداز می‌کنید؟ هر هدف بزرگ، نیازمند یک استراتژی پس‌انداز اختصاصی است.</p>
+
+  <p>چهارمین حوزه، <strong>اهداف بزرگ مالی (Major Financial Goals)</strong> است. پس از آنکه حفاظت و صندوق اضطراری برقرار شد، باید بپرسیم: مشتری برای چه چیزی پس‌انداز می‌کند؟</p>
+
+  <h3>اهداف رایج بزرگ</h3>
+  <ul>
+    <li><strong>خرید اولین خانه (First Home)</strong> و تأمین پیش‌پرداخت (Down Payment).</li>
+    <li><strong>ملک تفریحی</strong> — خانه‌ی ییلاقی، خانه‌ی کنار دریاچه، یا ملک دوم.</li>
+    <li><strong>تحصیل فرزندان (Children's Education)</strong>.</li>
+    <li><strong>فرصت‌های کسب‌وکار (Business Opportunities)</strong> — راه‌اندازی کسب‌وکار، کسب‌وکار آنلاین و غیره.</li>
+  </ul>
+
+  <h3>پرسش‌های کلیدی</h3>
+  <div class="box client">
+    <div class="box-title"><span class="ic">?</span> پرسش‌های کلیدی برای مشتری</div>
+    <ul>
+      <li>«آیا قصد خرید خانه دارید؟»</li>
+      <li>«به چه میزان پیش‌پرداخت نیاز خواهید داشت؟»</li>
+      <li>«می‌خواهید این هدف را چه زمانی محقق کنید؟»</li>
+    </ul>
+  </div>
+  <p>پاسخ به این پرسش‌ها به شما کمک می‌کند بدانید چه بخشی از پول باید به سمت پیش‌پرداخت برود، چگونه و در چه بازه‌ای آن را تأمین کنید.</p>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> یادداشت مشاور: حرفه‌ای، دقیق و هدفمند باشید</div>
+    <p>برخی مشاوران بیش از حد و خارج از موضوع صحبت می‌کنند و حاشیه می‌روند تا یک نکته‌ی کوچک را منتقل کنند. ما باید <strong>بسیار حرفه‌ای، بسیار دقیق و بسیار برنامه‌ریزی‌شده</strong> باشیم. وقت ندارید که بنشینید و داستان‌های زیاد برای مشتری تعریف کنید. بله، گاهی سه چهار پنج دقیقه ارتباط برقرار می‌کنید، اما <strong>با هدف</strong>. شما در یک مأموریت هستید: آموزش مالی به مشتری. وقت مشتری ارزشمند است، وقت شما هم ارزشمند است. بهره‌ور، کارآمد و صادق باشید. این یک گفت‌وگوی آموزش مالی است، نه یک نشست دوستانه.</p>
+  </div>
+
+  <h3>راهکارها</h3>
+  <p>برای اهداف بزرگ، می‌توان از این ابزارها استفاده کرد:</p>
+  <ul>
+    <li><strong>TFSA</strong> با یک برنامه‌ی پس‌انداز سیستماتیک (Systematic Saving Plan).</li>
+    <li><strong>RRSP</strong> برای برخی افراد — به‌ویژه آن‌هایی که مالیات بالایی می‌پردازند. در فصل‌های بعد درباره‌ی استراتژی‌های قرار دادن پول در RRSP، بازگشت مالیاتی (Tax Return) و اینکه با آن بازگشت چه کنیم، مفصل صحبت خواهیم کرد.</li>
+  </ul>
+
+  <div class="callout">«هر هدف بزرگ، یک ابزار پس‌انداز اختصاصی خود را دارد.»</div>
+
+  <h3>چشم‌اندازی به آینده‌ی حرفه‌ای شما</h3>
+  <p>اجازه دهید یک تصویر بلندمدت ترسیم کنیم. اگر شما تنها سه تا هفت سال به‌درستی کار کنید و برای مجموعه‌ی مشتریان خود سرمایه‌گذاری بسازید، می‌توانید به یک پرتفوی پنج‌میلیون‌دلاری برسید. شما پول را در ابزار درست قرار می‌دهید، پول رشد می‌کند و ارزش دفتری سرمایه‌گذاری‌های تحت <strong>نظارت (Servicing)</strong> شما افزایش می‌یابد.</p>
+  <p>توجه کنید: شما پول را <em>مدیریت</em> نمی‌کنید؛ مدیران صندوق این کار را می‌کنند. شما خدمات‌رسانی و نظارت می‌کنید. اما حتی همین نقش، می‌تواند درآمدی پایدار ایجاد کند. خدمات‌رسانی به مشتریان با تنها یک یا دو ساعت در سال، می‌تواند یک درآمد <strong>غیرفعال (Passive)</strong> پایدار بسازد. به همین دلیل است که نباید تنها درباره‌ی بیمه صحبت کنید — شما یک مشاور تمام‌عیار هستید.</p>
+
+  <h3>پیام نهایی به مشتری</h3>
+  <div class="dialogue">
+    <div class="turn adv"><span class="who">مشاور</span>«برای هر هدف بزرگ زندگی‌تان، یک ابزار پس‌انداز جداگانه و اختصاصی می‌سازیم تا دقیقاً بدانید برای چه چیزی و چقدر پس‌انداز می‌کنید.»</div>
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>برای پیش‌پرداخت خانه، TFSA بهتر است یا RRSP؟</strong> بستگی به وضعیت دارد؛ ابزار FHSA (حساب پس‌انداز اولین خانه) و برنامه‌ی خرید خانه از طریق RRSP نیز گزینه‌هایی هستند که مشاور باید با توجه به درآمد و افق زمانی بررسی کند.</p>
+    <p><strong>چند هدف را هم‌زمان می‌توان دنبال کرد؟</strong> بله، اما هر هدف باید ابزار و حساب جداگانه‌ی خود را داشته باشد تا پیشرفت هر یک شفاف بماند.</p>
+  </div>
+
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>وقتی هر هدف یک «سطل» جداگانه دارد، مشتری انگیزه‌ی بیشتری برای پس‌انداز پیدا می‌کند، چون پیشرفت ملموس را می‌بیند و احساس کنترل دارد.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۵</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>برای هر هدف بزرگ، یک ابزار پس‌انداز اختصاصی بسازید.</li>
+        <li>پرسش‌های دقیق درباره‌ی زمان و میزان هدف بپرسید.</li>
+        <li>حرفه‌ای، دقیق و هدفمند باشید؛ از حاشیه‌روی بپرهیزید.</li>
+      </ul>
+      <h4>پرسش‌های بحث</h4>
+      <ul>
+        <li>چگونه بین TFSA و RRSP برای یک هدف مشخص انتخاب می‌کنید؟</li>
+        <li>چرا نقش «خدمات‌رسانی» می‌تواند درآمد غیرفعال بسازد؟</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 6 ============ -->
+<section class="chapter" id="ch6">
+  <span class="chapter-tag">فصل ۶</span>
+  <h2>برنامه‌ریزی بازنشستگی</h2>
+  <p class="lead">آیا پول شما به اندازه‌ی عمر شما دوام می‌آورد؟</p>
+
+  <p>پنجمین حوزه، <strong>بازنشستگی</strong> است. پرسش محوری ساده اما عمیق است: با پولی که برای بازنشستگی کنار گذاشته‌اید، آیا پولتان به اندازه‌ی عمرتان دوام می‌آورد؟</p>
+
+  <h3>منابع درآمد در بازنشستگی</h3>
+  <p>هنگام برنامه‌ریزی بازنشستگی، باید تمام منابع درآمد را بررسی کنیم:</p>
+  <ul>
+    <li><strong>مستمری دولتی</strong> — <span class="eng">CPP</span> یا <span class="eng">QPP</span> (طرح مستمری کانادا/کبک). چقدر است؟</li>
+    <li><strong>تأمین اجتماعی سالمندان</strong> — چه میزان دریافت می‌شود؟</li>
+    <li><strong>مستمری شرکتی (Company Pension)</strong> — در صورت وجود.</li>
+    <li><strong>RRSP</strong></li>
+    <li><strong>TFSA</strong></li>
+    <li><strong>سایر سرمایه‌گذاری‌های غیرثبت‌شده (Non-Registered Investments)</strong></li>
+  </ul>
+
+  <h3>پرسش‌های کلیدی</h3>
+  <div class="box client">
+    <div class="box-title"><span class="ic">?</span> پرسش‌های کلیدی برای مشتری</div>
+    <ul>
+      <li>«در چه سنی می‌خواهید بازنشسته شوید؟»</li>
+      <li>«به چه میزان درآمد ماهانه نیاز خواهید داشت؟»</li>
+      <li>«آیا در حال حاضر به‌طور منظم پس‌انداز می‌کنید؟»</li>
+    </ul>
+  </div>
+
+  <h3>راهکارها</h3>
+  <p>ابزارهای اصلی بازنشستگی عبارت‌اند از: <strong>RRSP</strong>، <strong>TFSA</strong>، و <strong>صندوق‌های تفکیک‌شده (Segregated Funds)</strong>.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پیام مهم: بازنشستگی، سن نیست؛ یک وضعیت مالی است</div>
+    <p>برخی افراد بخشی از پول خود را از دست می‌دهند چون آن را در یک سهام تکی (Single Stock) سرمایه‌گذاری کرده‌اند. باید با مشتریان درباره‌ی این صحبت کنیم که <strong>تنوع‌بخشی (Diversification)</strong> از طریق صندوق، بسیار امن‌تر از قرار دادن همه‌ی پول در یک سهم است. به همین دلیل، تفاوت بین صندوق‌های مشترک (Mutual Funds)، سهام (Stocks) و صندوق‌های تفکیک‌شده را با مشتری در میان می‌گذاریم.</p>
+  </div>
+
+  <h3>چگونه بیشتر از آنچه به‌دست می‌آورید نگه داریم؟</h3>
+  <p>یک اصل کلیدی در بازنشستگی این است: «چگونه بیشتر از آنچه به‌دست می‌آوریم نگه داریم؟» (How do we keep more of what we make?). پاسخ، در فهم تفاوت مالیاتی ابزارهای مختلف است:</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>ابزار</th><th>کسر مالیاتی هنگام واریز</th><th>رشد</th><th>برداشت</th></tr></thead>
+      <tbody>
+        <tr><td>RRSP</td><td>دارد (کاهش مالیات امروز)</td><td>رشد با مالیات معوق (Tax Deferred)</td><td>کاملاً مشمول مالیات</td></tr>
+        <tr><td>TFSA</td><td>ندارد (پول پس از مالیات)</td><td>رشد معاف از مالیات</td><td>کاملاً معاف از مالیات</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>RRSP:</strong> مالیات امروز را کاهش می‌دهد و رشد آن مالیات‌معوق است؛ درآمد بازنشستگی از آن، مشمول مالیات می‌شود. <strong>TFSA:</strong> کسر مالیاتی ندارد و با دلار پس از مالیات تأمین می‌شود، اما رشد و برداشت آن کاملاً معاف از مالیات است و انعطاف‌پذیری بیشتری دارد.</p>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> یادداشت مشاور: استراتژی RRSP</div>
+    <p>منطق RRSP این است که امروز مالیات را کاهش دهید (در نرخ مالیاتی بالای دوران کار) و سی سال بعد در دوران بازنشستگی، با نرخ مالیاتی پایین‌تر، مالیات بپردازید. پرسش کلیدی این است: «مالیات فردا، یا بدون مالیات فردا؟» — و این همان جایی است که استراتژی تخصصی مشاور اهمیت پیدا می‌کند.</p>
+  </div>
+
+  <h3>پیام نهایی به مشتری</h3>
+  <div class="dialogue">
+    <div class="turn adv"><span class="who">مشاور</span>«بازنشستگی یک سن نیست؛ یک وضعیت مالی است. هدف ما این است که مطمئن شویم پول شما به اندازه‌ی عمر شما دوام می‌آورد.»</div>
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>چه زمانی RRSP و چه زمانی TFSA؟</strong> به‌طور کلی، در سال‌هایی که درآمد و نرخ مالیاتی بالاست، RRSP جذاب‌تر است؛ در سال‌های کم‌درآمد یا برای انعطاف بیشتر، TFSA. مشاور باید ترکیب بهینه را بسازد.</p>
+    <p><strong>آیا فقط مستمری دولتی کافی است؟</strong> معمولاً خیر. مستمری دولتی پایه‌ای حداقلی است و برای حفظ سبک زندگی، منابع دیگر لازم است.</p>
+    <p><strong>چرا سهام تکی خطرناک است؟</strong> چون تمام ریسک روی یک شرکت متمرکز می‌شود؛ تنوع‌بخشی از طریق صندوق این ریسک را پخش می‌کند.</p>
+  </div>
+
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>پرسش «آیا پولم به اندازه‌ی عمرم دوام می‌آورد؟» ترس پنهان بسیاری از مشتریان است. وقتی مشاور این ترس را به زبان می‌آورد و برایش برنامه می‌سازد، اعتماد عمیقی شکل می‌گیرد.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۶</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>منابع درآمد بازنشستگی را به‌طور کامل شناسایی کنید (CPP/QPP، مستمری شرکتی، RRSP، TFSA و...).</li>
+        <li>RRSP مالیات معوق دارد؛ TFSA کاملاً معاف از مالیات است.</li>
+        <li>تنوع‌بخشی از طریق صندوق، امن‌تر از سهام تکی است.</li>
+        <li>بازنشستگی یک وضعیت مالی است، نه یک عدد سنی.</li>
+      </ul>
+      <h4>تعاریف مهم</h4>
+      <div class="defn"><span class="term">طرح پس‌انداز بازنشستگی ثبت‌شده — RRSP (Registered Retirement Savings Plan)</span> ابزاری که واریز به آن کسر مالیاتی دارد، رشد آن مالیات‌معوق است و برداشت از آن مشمول مالیات می‌شود.</div>
+      <div class="defn"><span class="term">رشد با مالیات معوق (Tax Deferred Growth)</span> رشدی که در زمان حال مشمول مالیات نمی‌شود و مالیات آن به زمان برداشت موکول می‌شود.</div>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>قرار دادن همه‌ی پول در یک سهم تکی.</li>
+        <li>نادیده‌گرفتن آثار مالیاتی برداشت از RRSP در بازنشستگی.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 7 ============ -->
+<section class="chapter" id="ch7">
+  <span class="chapter-tag">فصل ۷</span>
+  <h2>بیمه‌ی عمر به‌عنوان دارایی</h2>
+  <p class="lead">بسیاری از خانواده‌های موفق به چیزی بیش از حفاظت نیاز دارند. آیا بیمه‌ی شما می‌تواند به یک دارایی تبدیل شود؟</p>
+
+  <p>تا اینجا، بیمه‌ی عمر را به‌عنوان ابزار <strong>حفاظت</strong> دیدیم — حفاظت از درآمد و حفاظت از بدهی. اما بیمه‌ی عمر کارکرد دومی نیز دارد: می‌تواند به یک <strong>دارایی (Asset)</strong> برای نسل بعد تبدیل شود. این، ششمین حوزه‌ی چارچوب ماست.</p>
+
+  <h3>چگونه بیمه به یک دارایی تبدیل می‌شود؟</h3>
+  <p>اجازه دهید با یک مقایسه‌ی عمیق و عددی این مفهوم را روشن کنیم. این یکی از قدرتمندترین گفت‌وگوهایی است که یک مشاور می‌تواند با مشتری داشته باشد.</p>
+
+  <div class="case">
+    <div class="case-head"><span class="badge">مقایسه‌ی عددی</span> خانه‌ی یک‌میلیون‌دلاری در برابر بیمه‌ی یک‌میلیون‌دلاری</div>
+    <div class="case-body">
+      <h5>وضعیت اولیه</h5>
+      <p>فرض کنید شما یک خانه‌ی یک‌میلیون‌دلاری دارید با وام مسکن یک‌میلیون‌دلاری، که قرار است طی ۲۵ سال آن را پرداخت کنید. هم‌زمان، یک بیمه‌ی عمر یک‌میلیون‌دلاری نیز خریده‌اید.</p>
+
+      <h5>لحظه‌ی شروع</h5>
+      <p>درست در ابتدای کار، ارزش خالص (Equity) هر دو یکسان است — یعنی صفر. چرا؟ چون هنوز پولی در بیمه انباشته نشده و هنوز اصل وام خانه پرداخت نشده است. هر دو، تازه آغاز شده‌اند.</p>
+
+      <h5>اگر همین حالا فوت کنید چه می‌شود؟</h5>
+      <p>اگر در همان سال اول فوت کنید، بیایید ببینیم چه اتفاقی می‌افتد:</p>
+      <p><strong>سمت بیمه:</strong> ارزش انباشته‌ی نقدی صفر است، اما <strong>مزیت فوت (Death Benefit) برابر یک‌میلیون دلار</strong> به خانواده پرداخت می‌شود. یک دارایی یک‌میلیون‌دلاری، فوری و بدون دردسر.</p>
+      <p><strong>سمت خانه:</strong> خانه را باید فروخت. اولاً نمی‌دانیم بازار در آن زمان چگونه است (شاید بازار راکد باشد). ثانیاً وامِ پرداخت‌نشده — مثلاً ۹۰۰ هزار دلار — باید تسویه شود. ثالثاً <strong>کمیسیون مشاور املاک</strong> (که می‌تواند بخش قابل‌توجهی باشد) و هزینه‌های فروش کسر می‌شود. آنچه باقی می‌ماند، بسیار کمتر از یک‌میلیون دلار است.</p>
+
+      <h5>تحلیل هزینه: کدام دارایی ارزان‌تر ساخته می‌شود؟</h5>
+      <p>برای آنکه خانه‌ای یک‌میلیون‌دلاری برای نسل بعد بسازید، باید کل یک‌میلیون دلار را از جیب خود بپردازید — و با احتساب بهره‌ی وام طی سال‌ها، این رقم به حدود <strong>۱.۶ تا ۱.۷ میلیون دلار</strong> می‌رسد (مثلاً ۶۰۰ هزار دلار بهره روی وام یک‌میلیون‌دلاری).</p>
+      <p>اما برای آنکه دارایی یک‌میلیون‌دلاری از طریق بیمه بسازید، ممکن است در طول عمر تنها حدود <strong>۲۰۰ هزار دلار حق‌بیمه</strong> بپردازید.</p>
+
+      <div class="box key">
+        <div class="box-title"><span class="ic">◆</span> نتیجه‌گیری کلیدی</div>
+        <p>برای ساختن یک دارایی یک‌میلیون‌دلاری از طریق خانه: حدود <strong>۱.۶ میلیون دلار</strong> هزینه (با بهره‌ی وام).<br>برای ساختن همان دارایی از طریق بیمه: حدود <strong>۲۰۰ هزار دلار</strong> حق‌بیمه.<br><br><strong>بیمه، کم‌هزینه‌ترین روش ساختن دارایی برای انتقال به نسل بعد است</strong> — کم‌هزینه، مالیات‌کارآمد (Tax Efficient) و مناسب برای انتقال ماترک (Estate Efficient).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> یادداشت مشاور: تعادل، نه تقابل</div>
+    <p>این مقایسه به این معنا نیست که مشتری نباید خانه بخرد! حتماً خانه بخرید و املاک نگه دارید — املاک یک دارایی ارزشمند است. این مقایسه فقط نشان می‌دهد که <strong>کدام روش برای ساختن یک دارایی‌ِ مشخصِ انتقالی، کم‌هزینه‌تر است</strong>. پیام شما به مشتری: «من نمی‌گویم خانه نخر؛ می‌گویم بیا با هم ببینیم کدام روش برای کدام هدف بهتر است.»</p>
+  </div>
+
+  <p>یک مزیت دیگر بیمه، <strong>انضباط مالی</strong> است. وقتی پرداخت‌ها به‌صورت خودکار (Automatic) انجام می‌شوند، فرد منضبط‌تر پس‌انداز می‌کند.</p>
+
+  <h3>بیمه‌ی عمر دائمی و ارزش نقدی</h3>
+  <p>برای این کارکرد، از <strong>بیمه‌ی عمر دائمی (Permanent Life Insurance)</strong> استفاده می‌کنیم. مزایای آن:</p>
+  <ul>
+    <li><strong>پوشش مادام‌العمر (Lifetime Coverage)</strong></li>
+    <li><strong>مزیت مالیاتی بالا (High Tax Advantage)</strong></li>
+    <li><strong>رشد ارزش نقدی (Cash Value Growth)</strong> برای تقویت درآمد بازنشستگی</li>
+  </ul>
+
+  <div class="defn">
+    <span class="term">بیمه عمر دائمی (Permanent Life Insurance)</span>
+    بیمه‌ای که برای تمام عمر پوشش می‌دهد و در کنار مزیت فوت، یک <strong>ارزش نقدی (Cash Value)</strong> درون خود انباشته می‌کند که می‌تواند به‌صورت مالیات‌کارآمد در دوران بازنشستگی استفاده شود.
+  </div>
+
+  <h3>تقویت درآمد بازنشستگی با ارزش نقدی</h3>
+  <p>این یک گفت‌وگوی پیشرفته است. پس از آنکه استراتژی RRSP را تنظیم کردید و بازده آن را به کار گرفتید، می‌توانید با استفاده از <strong>ارزش نقدی درون بیمه‌ی دائمی</strong> و یک <strong>استراتژی وثیقه‌ای (Collateral Strategy)</strong>، درآمد بازنشستگی را به‌صورت <strong>بدون مالیات</strong> تقویت کنید.</p>
+
+  <p>به ترکیب منابع درآمد بازنشستگی توجه کنید:</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>منبع درآمد بازنشستگی</th><th>وضعیت مالیاتی</th></tr></thead>
+      <tbody>
+        <tr><td>CPP / QPP</td><td>مشمول مالیات</td></tr>
+        <tr><td>RRSP / RRIF</td><td>مشمول مالیات</td></tr>
+        <tr><td>TFSA</td><td>معاف از مالیات</td></tr>
+        <tr><td>ارزش نقدی بیمه (با استراتژی وثیقه‌ای)</td><td>بدون مالیات</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>با ترکیب هوشمندانه‌ی این منابع، مشاور می‌تواند به مشتری کمک کند هم درآمد بازنشستگی پایداری داشته باشد و هم یک دارایی <strong>بدون مالیات در دست ذی‌نفعان (Beneficiaries)</strong> باقی بگذارد.</p>
+
+  <div class="box warn">
+    <div class="box-title"><span class="ic">⚠</span> هشدار حرفه‌ای</div>
+    <p>هرگز برای مشتریِ جوانِ تازه‌کار (نه‌به‌نه) یا کسی که هنوز پایه‌های حفاظت و پس‌اندازش را نساخته، فوراً به سراغ استراتژی‌های پیشرفته‌ی ارزش نقدی نروید. این استراتژی‌ها پس از تنظیم درست RRSP و ساختن پایه‌ی محکم معنا پیدا می‌کنند. ترتیب را رعایت کنید.</p>
+  </div>
+
+  <h3>پیام نهایی به مشتری</h3>
+  <div class="dialogue">
+    <div class="turn adv"><span class="who">مشاور</span>«بسیاری از خانواده‌های موفق به چیزی بیش از حفاظت نیاز دارند. بیمه می‌تواند هم‌زمان خانواده‌تان را حفظ کند، ثروتتان را رشد دهد و یک میراث بسازد.»</div>
+    <div class="turn cli"><span class="who">مشتری</span>«پس بیمه می‌تواند هم محافظت کند و هم رشد دهد؟»</div>
+    <div class="turn adv"><span class="who">مشاور</span>«دقیقاً. من مشتریانی دارم که هم بیمه‌ی مدت‌دار برای حفاظت از درآمد و بدهی دارند، و هم بیمه‌ی دائمی برای میراث و تقویت بازنشستگی — و در کنار آن، TFSA و RRSP.»</div>
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>آیا بیمه‌ی دائمی جایگزین خرید خانه است؟</strong> خیر. این دو مکمل یکدیگرند؛ خانه دارایی مصرفی و سرمایه‌ای است و بیمه ابزار کم‌هزینه‌ی انتقال ثروت. هر دو می‌توانند در یک برنامه باشند.</p>
+    <p><strong>ارزش نقدی چگونه به درآمد بدون مالیات تبدیل می‌شود؟</strong> از طریق استراتژی وثیقه‌ای؛ ارزش نقدی به‌عنوان وثیقه‌ی وام به کار می‌رود و چون «وام» درآمد محسوب نمی‌شود، مشمول مالیات نیست.</p>
+    <p><strong>چه کسی نامزد مناسب بیمه‌ی دائمی است؟</strong> کسی که پایه‌ی حفاظت و پس‌اندازش را ساخته، فضای TFSA/RRSP را پر کرده و به دنبال رشد مالیات‌کارآمد و انتقال ثروت است.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>این فصل قدرتمندترین ابزار شماست، اما خطرناک‌ترین نیز هست اگر بی‌جا استفاده شود. ترتیب را رعایت کنید. مقایسه‌ی عددی خانه و بیمه را تمرین کنید تا بتوانید آن را ساده و شفاف روی کاغذ برای مشتری بکشید.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>مشتری معمولاً بیمه را فقط «هزینه» می‌بیند. وقتی متوجه می‌شود بیمه می‌تواند یک دارایی کم‌هزینه برای فرزندانش باشد، نگاهش کاملاً تغییر می‌کند.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۷</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>بیمه می‌تواند کم‌هزینه‌ترین روش ساختن یک دارایی انتقالی باشد.</li>
+        <li>بیمه‌ی دائمی، ارزش نقدی می‌سازد که می‌تواند بازنشستگی را تقویت کند.</li>
+        <li>ارزش نقدی با استراتژی وثیقه‌ای می‌تواند درآمد بدون مالیات ایجاد کند.</li>
+        <li>ترتیب را رعایت کنید: ابتدا پایه، سپس استراتژی‌های پیشرفته.</li>
+      </ul>
+      <h4>تعاریف مهم</h4>
+      <div class="defn"><span class="term">ارزش نقدی (Cash Value)</span> مبلغی که درون بیمه‌ی عمر دائمی انباشته می‌شود و قابل استفاده در دوران زندگی است.</div>
+      <div class="defn"><span class="term">استراتژی وثیقه‌ای (Collateral Strategy)</span> روشی که در آن ارزش نقدی بیمه به‌عنوان وثیقه برای دریافت درآمد بدون مالیات به کار می‌رود.</div>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>این تصور که خرید خانه و خرید بیمه در تقابل هستند.</li>
+        <li>ارائه‌ی استراتژی‌های پیشرفته پیش از ساختن پایه.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 8 ============ -->
+<section class="chapter" id="ch8">
+  <span class="chapter-tag">فصل ۸</span>
+  <h2>حفاظت از دارایی و انتقال ثروت</h2>
+  <p class="lead">در پایان روز، همه‌ی دارایی‌ها به نسل بعد منتقل می‌شوند — اما این انتقال، هزینه‌هایی دارد.</p>
+
+  <p>این فصل، یکی از مهم‌ترین و کم‌توجه‌ترین حوزه‌های مشاوره است: <strong>حفاظت از دارایی (Asset Protection)</strong> و آماده‌سازی برای انتقال ثروت. در پایان روز، تمام املاک و دارایی‌ها می‌خواهند به فرزندان منتقل شوند — اما این انتقال، مجموعه‌ای از هزینه‌ها را به همراه دارد.</p>
+
+  <h3>هزینه‌های پنهان انتقال ماترک</h3>
+  <p>هنگام انتقال دارایی به نسل بعد، این هزینه‌ها مطرح می‌شوند:</p>
+  <ul>
+    <li>هزینه‌های انحصار وراثت و ماترک (Estate Costs)</li>
+    <li>هزینه‌های حقوقی و وکالت (Legal Fees)</li>
+    <li>هزینه‌های حسابداری (Accounting Fees)</li>
+    <li>هزینه‌های وصی و مجری وصیت (Executor Fees)</li>
+    <li>هزینه‌های دادگاه (Court Fees)</li>
+  </ul>
+  <p>این هزینه‌ها معمولاً بین <strong>۷ تا ۱۰ درصد</strong> و گاهی تا <strong>۱۵ درصد</strong> ارزش دارایی‌ها را در بر می‌گیرند.</p>
+
+  <div class="box warn">
+    <div class="box-title"><span class="ic">⚠</span> مفهوم کلیدی: واگذاری فرضی (Deemed Disposition)</div>
+    <p>هنگام فوت، قانون فرض می‌کند که فرد تمام دارایی‌های خود را «فروخته» است — به این مفهوم <strong>واگذاری فرضی (Deemed Disposition)</strong> می‌گویند. این بر اساس ارزش بازار محاسبه می‌شود (نه ارزش ناخالص). در نتیجه، بسته به نوع و رشد دارایی‌ها، بخش قابل‌توجهی از کل دارایی‌ها به‌عنوان مالیات بر عایدی سرمایه (Capital Gains) برداشته می‌شود.</p>
+  </div>
+
+  <h3>راهکار: نقدینگی از طریق بیمه</h3>
+  <p>بیمه‌ی عمر دائمی، این هزینه‌های انتقال را پوشش می‌دهد و <strong>نقدینگی (Liquidity)</strong> در دست ماترک و ذی‌نفعان ایجاد می‌کند تا بتوانند این هزینه‌ها را بپردازند.</p>
+
+  <div class="box key">
+    <div class="box-title"><span class="ic">◆</span> بزرگ‌ترین مزیت: عدم فشار برای فروش</div>
+    <p>وقتی نقدینگی کافی از طریق بیمه فراهم باشد، مزیت اصلی این است که مشتری یا ذی‌نفعان <strong>تحت فشار قرار نمی‌گیرند که دارایی‌ها و املاک خود را در زمان نامناسب بفروشند</strong>. اگر زمان بازار مناسب نباشد، آن‌ها می‌توانند صبر کنند — زیرا نقدینگی لازم برای پرداخت هزینه‌ها از پیش فراهم شده است.</p>
+  </div>
+
+  <h3>حفاظت از دارایی، بخشی از برنامه‌ریزی ماترک است</h3>
+  <p>همه با <strong>برنامه‌ریزی ماترک (Estate Planning)</strong> آشنا هستیم — وصیت‌نامه، تراست (Trust) و موارد دیگر. اما نکته‌ی مهم این است که <strong>بیمه‌ی عمر دائمی، بخشی از حفاظت و حفظ ماترک (Estate Preservation)</strong> است.</p>
+
+  <h3>کاربردهای استراتژیک پیشرفته</h3>
+  <p>کلیدواژه‌ی این حوزه، <strong>«مکمل بازنشستگی مالیات‌کارآمد» (Tax-Efficient Retirement Supplement)</strong> از طریق بیمه‌ی عمر دائمی است. استراتژی‌های پیشرفته عبارت‌اند از:</p>
+  <ul>
+    <li><strong>استراتژی انتقال بانکی (Bank Transfer Strategy)</strong></li>
+    <li><strong>برابرسازی ماترک (Estate Equalization)</strong> — برای تقسیم عادلانه‌ی دارایی میان وراث.</li>
+    <li><strong>تقویت بازنشستگی (Retirement Enhancement)</strong></li>
+  </ul>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> برابرسازی ماترک — یک مثال</div>
+    <p>فرض کنید پدری یک کسب‌وکار دارد که می‌خواهد به یکی از فرزندان (که در کسب‌وکار فعال است) بسپارد، اما فرزند دیگری نیز دارد. برای آنکه ارث عادلانه تقسیم شود، می‌توان از بیمه‌ی عمر استفاده کرد: کسب‌وکار به فرزند اول می‌رسد و مبلغ بیمه به فرزند دوم — و بدین‌ترتیب ماترک «برابر» می‌شود بدون آنکه کسب‌وکار تکه‌تکه شود.</p>
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>آیا وصیت‌نامه به‌تنهایی کافی نیست؟</strong> وصیت‌نامه «چه‌کسی چه‌چیزی می‌گیرد» را تعیین می‌کند، اما هزینه‌ها و مالیات انتقال را پوشش نمی‌دهد؛ بیمه نقدینگی لازم را فراهم می‌کند.</p>
+    <p><strong>واگذاری فرضی شامل خانه‌ی اصلی هم می‌شود؟</strong> معمولاً محل سکونت اصلی معافیت‌هایی دارد، اما املاک دوم و سرمایه‌گذاری‌ها مشمول می‌شوند؛ جزئیات را با متخصص مالیات بررسی کنید.</p>
+  </div>
+
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>بسیاری از مشتریان تصور می‌کنند «بعد از من، فرزندانم همه‌چیز را به‌راحتی می‌گیرند». آگاهی از هزینه‌های پنهان انتقال، آن‌ها را به برنامه‌ریزی فعال ترغیب می‌کند.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۸</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>هزینه‌های انتقال ماترک معمولاً ۷ تا ۱۵ درصد دارایی‌هاست.</li>
+        <li>واگذاری فرضی، مالیات بر عایدی سرمایه را هنگام فوت فعال می‌کند.</li>
+        <li>بیمه، نقدینگی لازم را فراهم می‌کند تا وراث مجبور به فروش در زمان بد نباشند.</li>
+        <li>برابرسازی ماترک، ابزاری قدرتمند برای تقسیم عادلانه‌ی ارث است.</li>
+      </ul>
+      <h4>تعاریف مهم</h4>
+      <div class="defn"><span class="term">واگذاری فرضی (Deemed Disposition)</span> فرض قانونی فروش تمام دارایی‌ها هنگام فوت، که مالیات بر عایدی سرمایه را فعال می‌کند.</div>
+      <div class="defn"><span class="term">برابرسازی ماترک (Estate Equalization)</span> استفاده از بیمه برای تقسیم عادلانه‌ی ارث میان وراث، به‌ویژه وقتی دارایی اصلی قابل‌تقسیم نیست.</div>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>نادیده‌گرفتن هزینه‌های انتقال و مالیات هنگام فوت.</li>
+        <li>مجبورشدن وراث به فروش دارایی در بازار نامناسب به‌دلیل نبود نقدینگی.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 9 ============ -->
+<section class="chapter" id="ch9">
+  <span class="chapter-tag">فصل ۹</span>
+  <h2>برنامه‌ریزی میراث</h2>
+  <p class="lead">یک برنامه‌ی مالی خوب از شما مراقبت می‌کند؛ یک برنامه‌ی مالی عالی از نسل بعد مراقبت می‌کند.</p>
+
+  <p>هفتمین و آخرین حوزه‌ی چارچوب، <strong>برنامه‌ریزی میراث (Legacy Planning)</strong> است. پرسش محوری: «چه چیزی از خود به‌جا می‌گذارید؟»</p>
+
+  <h3>میراث چه چیزهایی را در بر می‌گیرد؟</h3>
+  <p>میراث فراتر از پول است. شامل این موارد می‌شود:</p>
+  <ul>
+    <li><strong>ارزش‌های خانوادگی (Family Values)</strong></li>
+    <li><strong>امنیت مالی (Financial Security)</strong> برای بازماندگان</li>
+    <li><strong>بخشش خیریه (Charitable Giving)</strong></li>
+    <li><strong>انتقال ثروت (Wealth Transfer)</strong> به نسل بعد</li>
+  </ul>
+
+  <h3>پرسش‌های کلیدی</h3>
+  <div class="box client">
+    <div class="box-title"><span class="ic">?</span> پرسش‌های کلیدی برای مشتری</div>
+    <ul>
+      <li>«امروز چه کسی دارایی‌های شما را دریافت خواهد کرد؟»</li>
+      <li>«آیا یک برنامه‌ی ماترک (Estate Plan) آماده کرده‌اید؟»</li>
+      <li>«آیا می‌خواهید یک ارث بدون مالیات (Tax-Free Inheritance) برای فرزندانتان بگذارید؟»</li>
+    </ul>
+  </div>
+
+  <h3>راهکارها</h3>
+  <p>ابزارهای اصلی برنامه‌ریزی میراث: <strong>بیمه‌ی عمر دائمی</strong>، <strong>تراست (Trust)</strong>، و <strong>برنامه‌ریزی ذی‌نفعان (Beneficiary Planning)</strong>.</p>
+
+  <div class="callout">«یک برنامه‌ی مالی خوب از شما مراقبت می‌کند.<br>یک برنامه‌ی مالی عالی از نسل بعد مراقبت می‌کند.»</div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> یادداشت مشاور: قدرت پرسش</div>
+    <p>یک رهبر بزرگ در حوزه‌ی رهبری می‌گوید که بزرگ‌ترین تفاوت رهبری او در طول زمان این بوده است: <strong>«اکنون بیشتر از آنکه حرف بزنم، پرسش می‌پرسم.»</strong> این اصل، قلب مشاوره‌ی حرفه‌ای است. گفت‌وگو، گفت‌وگو، گفت‌وگو — اما گفت‌وگویی که با پرسش‌های درست هدایت می‌شود، نه با تک‌گویی. مشاوری که خوب می‌پرسد، نیاز واقعی مشتری را کشف می‌کند و راهکار دقیق ارائه می‌دهد.</p>
+  </div>
+
+  <h3>مرور هفت حوزه — تصویر کامل</h3>
+  <p>اکنون که تمام هفت حوزه را پوشش دادیم، بیایید تصویر کامل را یک‌بار دیگر مرور کنیم. هر گفت‌وگوی کامل با مشتری باید این مسیر را طی کند:</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>مرحله</th><th>حوزه</th><th>ابزارها</th></tr></thead>
+      <tbody>
+        <tr><td>۱</td><td>حفاظت از زندگی و ازکارافتادگی</td><td>بیمه عمر، بیمه ازکارافتادگی، بیمه بیماری‌های خاص</td></tr>
+        <tr><td>۲</td><td>حفاظت از بدهی</td><td>بیمه مدت‌دار (وام مسکن، وام‌ها، کارت‌های اعتباری)</td></tr>
+        <tr><td>۳</td><td>صندوق اضطراری</td><td>TFSA، ذخایر نقدی</td></tr>
+        <tr><td>۴</td><td>اهداف بزرگ (خانه، تحصیل، کسب‌وکار)</td><td>TFSA، RRSP، FHSA، سرمایه‌گذاری</td></tr>
+        <tr><td>۵</td><td>بازنشستگی</td><td>RRSP، TFSA، انباشت ثروت</td></tr>
+        <tr><td>۶</td><td>بیمه به‌عنوان دارایی</td><td>بیمه عمر دائمی با ارزش نقدی</td></tr>
+        <tr><td>۷</td><td>میراث</td><td>ماترک، ذی‌نفعان، انتقال ثروت</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> هشدار حرفه‌ای: کار را نیمه‌تمام رها نکنید</div>
+    <p>برخی مشاوران فقط بیمه را ثبت می‌کنند، امتیاز فروش را می‌گیرند و TFSA و RRSP را فراموش می‌کنند. این یک اشتباه بزرگ است. پس از ثبت بیمه و حفاظت از بدهی، <strong>یک قرار ملاقات دوم برای TFSA و سرمایه‌گذاری</strong> بگذارید. مشتری را در دو یا سه جلسه به‌طور کامل پوشش دهید. آن مشتری از آن شماست — اما باید بدانید در هر حوزه چه می‌کنید.</p>
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>تفاوت میراث و ماترک چیست؟</strong> ماترک مجموعه‌ی دارایی‌هاست؛ میراث مفهومی گسترده‌تر شامل ارزش‌ها، امنیت خانواده و تأثیری است که از خود به‌جا می‌گذارید.</p>
+    <p><strong>چگونه ارث بدون مالیات منتقل کنم؟</strong> مزیت فوت بیمه‌ی عمر معمولاً مستقیماً و معاف از مالیات به ذی‌نفع می‌رسد؛ این ابزار اصلی انتقال بدون مالیات است.</p>
+    <p><strong>آیا برنامه‌ریزی میراث فقط برای ثروتمندان است؟</strong> خیر. هر کسی که می‌خواهد انتقال دارایی‌اش روان و کم‌هزینه باشد، به آن نیاز دارد.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۹</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>میراث فراتر از پول است؛ ارزش‌ها، امنیت و انتقال ثروت را در بر می‌گیرد.</li>
+        <li>ابزارها: بیمه دائمی، تراست، برنامه‌ریزی ذی‌نفعان.</li>
+        <li>بیشتر بپرسید، کمتر حرف بزنید.</li>
+        <li>هر هفت حوزه را در دو تا سه جلسه به‌طور کامل پوشش دهید.</li>
+      </ul>
+      <h4>تعاریف مهم</h4>
+      <div class="defn"><span class="term">تراست (Trust)</span> ساختاری حقوقی برای نگه‌داری و انتقال دارایی‌ها تحت شرایط مشخص، که می‌تواند به کاهش هزینه‌ها و کنترل بهتر انتقال ثروت کمک کند.</div>
+      <div class="defn"><span class="term">برنامه‌ریزی ذی‌نفعان (Beneficiary Planning)</span> تعیین دقیق دریافت‌کنندگان دارایی‌ها و بیمه برای انتقال روان و مالیات‌کارآمد.</div>
+      <h4>پرسش‌های بحث</h4>
+      <ul>
+        <li>چرا قدرت پرسش از قدرت تک‌گویی بیشتر است؟</li>
+        <li>چگونه جلسه‌ی دوم برای سرمایه‌گذاری را با مشتری تنظیم می‌کنید؟</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 10 ============ -->
+<section class="chapter" id="ch10">
+  <span class="chapter-tag">فصل ۱۰</span>
+  <h2>ابزارهای سرمایه‌گذاری</h2>
+  <p class="lead">مشاور حرفه‌ای باید بداند بهترین صندوق‌ها کجا هستند و چگونه آن‌ها را ترکیب کند.</p>
+
+  <p>یکی از مهم‌ترین انتقادهایی که به مشاوران تازه‌کار وارد است این است که آن‌ها در بخش <strong>سرمایه‌گذاری</strong>، عملی و دست‌به‌کار (Hands-on) نیستند. مشاور تمام‌عیار باید فراتر از بیمه برود و در سرمایه‌گذاری نیز تسلط داشته باشد.</p>
+
+  <h3>صندوق مشترک در برابر صندوق تفکیک‌شده</h3>
+  <p>سال‌ها پیش، <strong>صندوق‌های تفکیک‌شده (Segregated Funds)</strong> هزینه‌های بالاتری داشتند، تنوع کمتری داشتند و نسبت هزینه‌ی مدیریت (MER) بالایی داشتند. اما امروز، تقریباً همان تنوعی که در صندوق‌های مشترک (Mutual Funds) وجود دارد، در صندوق‌های تفکیک‌شده نیز موجود است و با نسبت هزینه‌ی مدیریت تقریباً مشابه.</p>
+
+  <div class="defn">
+    <span class="term">صندوق تفکیک‌شده (Segregated Fund)</span>
+    نوعی صندوق سرمایه‌گذاری که از طریق شرکت بیمه ارائه می‌شود و مزایای حفاظتی خاصی (مانند تضمین سرمایه و گذر مستقیم به ذی‌نفع) دارد. دارای دو گزینه‌ی تضمین رایج: ۷۵٪ و ۱۰۰٪.
+  </div>
+
+  <div class="defn">
+    <span class="term">نسبت هزینه‌ی مدیریت — MER (Management Expense Ratio)</span>
+    درصدی از دارایی صندوق که سالانه بابت هزینه‌های مدیریت و عملیات کسر می‌شود. MER پایین‌تر، به‌معنای بازده خالص بیشتر برای سرمایه‌گذار است.
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> قاعده‌ی انتخاب تضمین</div>
+    <p>برای سرمایه‌گذاری <strong>بلندمدت</strong>، گزینه‌ی <strong>۷۵/۱۰۰</strong> با کمترین MER معمولاً انتخاب بهتری است (نه ۷۵/۷۵). دلیل این است که در بلندمدت، بازار به‌احتمال زیاد رشد می‌کند و هزینه‌ی اضافی برای تضمین ۱۰۰٪ سرمایه، توجیه کمتری دارد — مگر آنکه نیاز خاصی به حفاظت کامل وجود داشته باشد. این انتخاب باید بر اساس افق زمانی و نیاز مشتری انجام شود.</p>
+  </div>
+
+  <h3>دانش لازم: شناخت بهترین صندوق‌ها</h3>
+  <p>مشاور حرفه‌ای باید بداند:</p>
+  <ul>
+    <li>بهترین <strong>صندوق‌های سهامی (Equity Funds)</strong> در بازار کدام‌اند؟</li>
+    <li>بهترین <strong>صندوق‌های متوازن (Balanced Funds)</strong> کدام‌اند؟</li>
+    <li>بهترین <strong>صندوق‌های رشدی و تهاجمی (Growth/Aggressive Funds)</strong> کدام‌اند؟</li>
+    <li>بهترین <strong>اوراق قرضه (Bonds)</strong> و ابزارهای بازار پول (Money Market) برای کوتاه‌مدت کدام‌اند؟</li>
+    <li>و مهم‌تر از همه: <strong>چگونه این‌ها را با هم ترکیب کنیم؟</strong></li>
+  </ul>
+
+  <p>برای مثال، اگر مشتری به یک ترکیب ۶۰٪ سهام و ۴۰٪ درآمد ثابت (Fixed Income) نیاز دارد، آیا می‌دانید پول را کجا بگذارید و چگونه بهترین صندوق‌های پربازده و رتبه‌بالا را در این نسبت ترکیب کنید؟ مشاور باید همواره <strong>خود را به‌روز نگه دارد</strong>.</p>
+
+  <h3>سه عامل کلیدی در تصمیم سرمایه‌گذاری</h3>
+  <p>هنگام انتخاب سرمایه‌گذاری (به‌ویژه در RRSP)، سه عامل را باید در نظر گرفت:</p>
+  <ol>
+    <li><strong>افق زمانی (Time Horizon):</strong> چه مدت پول سرمایه‌گذاری می‌ماند؟</li>
+    <li><strong>تحمل ریسک (Risk Tolerance):</strong> مشتری چقدر می‌تواند نوسان را تحمل کند؟</li>
+    <li><strong>هدف سرمایه‌گذاری (Investment Objective):</strong> رشد، توازن، یا حفظ سرمایه؟</li>
+  </ol>
+  <p>بر اساس این سه عامل، مشخص می‌شود که مشتری در دسته‌ی رشدی (Growth)، متوازن (Balanced) یا سهامی (Equity) قرار می‌گیرد و پرتفوی مناسب او ساخته می‌شود.</p>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> یادداشت مشاور: استراتژی بازگشت مالیاتی RRSP</div>
+    <p>وقتی به سراغ سرمایه‌گذاری در RRSP می‌روید، یک نکته‌ی مهم وجود دارد: <strong>با بازگشت مالیاتی (Tax Return) چه می‌کنید؟</strong> این بازگشت را می‌توان دوباره سرمایه‌گذاری کرد، در TFSA گذاشت، یا برای کاهش بدهی استفاده کرد. حرکت‌های هوشمندانه با پول و مالیات، تفاوت بین یک مشاور معمولی و یک مشاور حرفه‌ای را می‌سازد.</p>
+  </div>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>صندوق تفکیک‌شده بهتر است یا مشترک؟</strong> بستگی به نیاز دارد؛ صندوق تفکیک‌شده مزایای حفاظتی (تضمین و گذر به ذی‌نفع) دارد، اما انتخاب نهایی به هدف، افق زمانی و MER بستگی دارد.</p>
+    <p><strong>MER چرا مهم است؟</strong> چون هزینه‌ای است که هر سال از بازده شما کسر می‌شود؛ در بلندمدت، حتی تفاوت کوچک MER اثر بزرگی بر ثروت نهایی دارد.</p>
+    <p><strong>ترکیب ۶۰/۴۰ یعنی چه؟</strong> یعنی ۶۰٪ سهام برای رشد و ۴۰٪ درآمد ثابت برای ثبات؛ نسبت دقیق به تحمل ریسک و افق زمانی مشتری بستگی دارد.</p>
+  </div>
+
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>مشتری اغلب نگران «نوسان بازار» است. توضیح سه عامل (افق زمانی، تحمل ریسک، هدف) به او کمک می‌کند تصمیم را بر اساس واقعیت بگیرد، نه احساس لحظه‌ای.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱۰</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>امروز صندوق‌های تفکیک‌شده تنوع و MER مشابه صندوق‌های مشترک دارند.</li>
+        <li>برای بلندمدت، تضمین ۷۵/۱۰۰ با کمترین MER معمولاً بهتر است.</li>
+        <li>سه عامل تصمیم: افق زمانی، تحمل ریسک، هدف سرمایه‌گذاری.</li>
+        <li>مشاور باید بهترین صندوق‌ها را بشناسد و آن‌ها را هوشمندانه ترکیب کند.</li>
+      </ul>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>عدم تسلط بر بخش سرمایه‌گذاری و تمرکز صرف بر بیمه.</li>
+        <li>انتخاب تضمین گران‌قیمت برای سرمایه‌گذاری بلندمدت بدون نیاز واقعی.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 11 ============ -->
+<section class="chapter" id="ch11">
+  <span class="chapter-tag">فصل ۱۱</span>
+  <h2>مهارت‌های گفت‌وگو و فروش اخلاقی</h2>
+  <p class="lead">شما در یک مأموریت هستید: آموزش مالی به مشتری. حرفه‌ای، دقیق و صادق باشید.</p>
+
+  <p>تمام دانش فنی، بدون مهارت گفت‌وگو بی‌فایده است. این فصل، به هنر <strong>گفت‌وگوی حرفه‌ای، کشف نیاز و فروش اخلاقی</strong> می‌پردازد.</p>
+
+  <h3>اصول گفت‌وگوی حرفه‌ای</h3>
+  <ul>
+    <li><strong>هدفمند باشید:</strong> هر گفت‌وگو باید یک هدف مشخص داشته باشد. شما در یک مأموریت آموزشی هستید.</li>
+    <li><strong>دقیق و برنامه‌ریزی‌شده باشید:</strong> از حاشیه‌روی و داستان‌پردازی بیش از حد بپرهیزید.</li>
+    <li><strong>وقت را محترم بشمارید:</strong> وقت مشتری ارزشمند است، وقت شما هم ارزشمند است.</li>
+    <li><strong>صادق باشید:</strong> این یک گفت‌وگوی آموزش مالی است، نه یک نشست فروش فشاری.</li>
+    <li><strong>بیشتر بپرسید، کمتر بگویید:</strong> پرسش‌های درست، نیاز واقعی را آشکار می‌کنند.</li>
+  </ul>
+
+  <h3>قدرت پرسش‌های کشف نیاز</h3>
+  <p>تمام پرسش‌های کلیدی که در فصل‌های پیشین آموختیم، ابزار کشف نیاز شما هستند. آن‌ها را در یک نمای کلی مرور کنیم:</p>
+
+  <div class="box client">
+    <div class="box-title"><span class="ic">?</span> جعبه‌ابزار پرسش‌های کشف نیاز</div>
+    <ul>
+      <li><strong>حفاظت از درآمد:</strong> «اگر بیمار شوید، خانواده‌تان چند وقت دوام می‌آورد؟»</li>
+      <li><strong>حفاظت از بدهی:</strong> «آیا خانواده‌تان می‌تواند بدون درآمد شما خانه را حفظ کند؟»</li>
+      <li><strong>صندوق اضطراری:</strong> «چگونه برای غافلگیری‌های زندگی آماده می‌شوید؟»</li>
+      <li><strong>اهداف بزرگ:</strong> «برای چه چیزی پس‌انداز می‌کنید؟»</li>
+      <li><strong>بازنشستگی:</strong> «در چه سنی می‌خواهید بازنشسته شوید و چه درآمدی نیاز دارید؟»</li>
+      <li><strong>میراث:</strong> «چه چیزی از خود به‌جا می‌گذارید؟»</li>
+    </ul>
+  </div>
+
+  <h3>مدیریت اعتراض (Objection Handling)</h3>
+  <p>یکی از رایج‌ترین اعتراض‌ها این است که مشتری می‌پرسد چرا باید پول خود را در RRSP بگذارد در حالی‌که می‌تواند آن را در بانک نگه دارد. گفت‌وگوی نمونه:</p>
+
+  <div class="dialogue">
+    <div class="turn cli"><span class="who">مشتری</span>«چرا باید RRSP بگیرم؟ من حساب بانکی دارم و راضی‌ام.»</div>
+    <div class="turn adv"><span class="who">مشاور</span>«سؤال خوبی است. پشت آن حساب بانکی چیست؟ آن پول، رشد بالایی ندارد و بهره‌ی آن هم مشمول مالیات می‌شود. اما با RRSP، شما هم امروز مالیات کمتری می‌پردازید و هم پولتان با مدیریت حرفه‌ای و نظارت من، پتانسیل بازده بیشتری دارد. بیایید با هم اعداد را ببینیم.»</div>
+  </div>
+
+  <h3>فروش آموزشی (Educational Selling)</h3>
+  <div class="box key">
+    <div class="box-title"><span class="ic">◆</span> فلسفه‌ی فروش آموزشی</div>
+    <p>ما محصول نمی‌فروشیم؛ ما آموزش می‌دهیم. وقتی مشتری مفهوم را درک کند، خودش تصمیم درست را می‌گیرد. کار شما این است که با پرسش‌های درست و توضیح‌های ساده، مشتری را آگاه کنید. تصمیم نهایی با اوست — اما او باید با دانش کامل تصمیم بگیرد. این، هم اخلاقی‌تر است و هم مؤثرتر.</p>
+  </div>
+
+  <h3>پیام‌های کلیدی برای حفظ‌کردن</h3>
+  <p>این جملات، عصاره‌ی گفت‌وگوهای شما هستند. آن‌ها را تمرین کنید:</p>
+  <ul>
+    <li>«درآمد شما بزرگ‌ترین دارایی شماست. پیش از رشد، باید از آن محافظت کنیم.»</li>
+    <li>«شما خانه را بیمه نمی‌کنید چون بانک را دوست دارید؛ چون خانواده را دوست دارید.»</li>
+    <li>«یک صندوق اضطراری، بحران را به یک ناراحتی کوچک تبدیل می‌کند.»</li>
+    <li>«بازنشستگی یک سن نیست؛ یک وضعیت مالی است.»</li>
+    <li>«یک برنامه‌ی مالی خوب از شما مراقبت می‌کند؛ یک برنامه‌ی عالی از نسل بعد.»</li>
+  </ul>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱۱</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>هدفمند، دقیق، صادق و کم‌حاشیه باشید.</li>
+        <li>بیشتر بپرسید، کمتر حرف بزنید.</li>
+        <li>اعتراض‌ها را با اعداد و آموزش مدیریت کنید، نه با فشار.</li>
+        <li>فروش آموزشی، هم اخلاقی‌تر و هم مؤثرتر است.</li>
+      </ul>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>حاشیه‌روی و داستان‌پردازی بیش از حد.</li>
+        <li>فشار آوردن به مشتری به‌جای آموزش دادن.</li>
+      </ul>
+      <h4>پرسش‌های بحث</h4>
+      <ul>
+        <li>کدام پیام کلیدی برای شما طبیعی‌تر است و چرا؟</li>
+        <li>یک اعتراض رایج دیگر را بنویسید و پاسخ آموزشی آن را تمرین کنید.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 12: RESP ============ -->
+<section class="chapter" id="ch12">
+  <span class="chapter-tag">فصل ۱۲</span>
+  <h2>پس‌انداز تحصیل فرزندان (RESP)</h2>
+  <p class="lead">گران‌ترین هدیه‌ای که به فرزندتان می‌دهید آموزش است؛ و دولت حاضر است بخشی از هزینه‌ی آن را بپردازد.</p>
+
+  <p>وقتی درباره‌ی «اهداف بزرگ مالی» صحبت کردیم، تحصیل فرزندان یکی از آن‌ها بود. اما این موضوع آن‌قدر مهم است که یک فصل کامل می‌طلبد. در کانادا، ابزار اصلی برای این هدف، <strong>طرح پس‌انداز تحصیلی ثبت‌شده (RESP — Registered Education Savings Plan)</strong> است.</p>
+
+  <div class="defn">
+    <span class="term">طرح پس‌انداز تحصیلی ثبت‌شده (RESP)</span>
+    حسابی با مزیت مالیاتی که برای پس‌انداز جهت تحصیلات پس از دبیرستان فرزند طراحی شده است. رشد سرمایه در آن مالیات‌معوق است و دولت کانادا از طریق کمک‌های بلاعوض، به آن پول اضافه می‌کند.
+  </div>
+
+  <h3>چرا این طرح وجود دارد؟</h3>
+  <p>هزینه‌ی تحصیلات دانشگاهی هر سال افزایش می‌یابد. دولت برای تشویق خانواده‌ها به پس‌انداز زودهنگام، انگیزه‌ی مالی بزرگی ایجاد کرده است: <strong>پول مجانی</strong> به‌شکل کمک‌های بلاعوض. مشاوری که این فرصت را به مشتری معرفی نکند، عملاً اجازه داده است پول روی میز باقی بماند.</p>
+
+  <h3>چگونه کار می‌کند؟</h3>
+  <ul>
+    <li><strong>کمک‌هزینه‌ی تحصیلی کانادا (CESG — Canada Education Savings Grant):</strong> دولت معادل ۲۰٪ از واریزی سالانه را تا سقف مشخصی به حساب اضافه می‌کند. به‌طور معمول، روی ۲٬۵۰۰ دلار واریز در سال، ۵۰۰ دلار کمک بلاعوض دریافت می‌شود.</li>
+    <li><strong>سقف مادام‌العمر کمک دولتی</strong> برای هر کودک تا یک مبلغ مشخص (به‌طور سنتی ۷٬۲۰۰ دلار) ادامه دارد.</li>
+    <li><strong>سقف مادام‌العمر واریز</strong> برای هر ذی‌نفع به‌طور سنتی ۵۰٬۰۰۰ دلار است.</li>
+    <li><strong>بُن یادگیری کانادا (CLB — Canada Learning Bond):</strong> برای خانواده‌های کم‌درآمد، دولت حتی بدون نیاز به واریز خانواده، مبلغی به حساب اضافه می‌کند.</li>
+    <li><strong>برداشت‌ها:</strong> هنگام تحصیل، رشد و کمک‌های دولتی به‌عنوان «پرداخت کمک‌آموزشی» به دانشجو پرداخت می‌شود و در دست او — که معمولاً درآمد کمی دارد — مالیات بسیار کمی می‌خورد.</li>
+  </ul>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> نکته‌ی مهم درباره‌ی اصل پول</div>
+    <p>اصل پولی که شما واریز کرده‌اید (Contributions) همیشه بدون مالیات قابل بازگشت است، چون از پول پس از مالیات تأمین شده. فقط رشد و کمک‌های دولتی هنگام برداشت توسط دانشجو مشمول مالیات می‌شوند — آن هم با نرخ پایین.</p>
+  </div>
+
+  <h3>مزایا</h3>
+  <ul>
+    <li>کمک بلاعوض دولتی — افزایش فوری و بدون ریسک سرمایه.</li>
+    <li>رشد مالیات‌معوق در طول سال‌های پس‌انداز.</li>
+    <li>انتقال مالیات به دست دانشجوی کم‌درآمد (مالیات بسیار کم).</li>
+    <li>انعطاف در انتخاب ذی‌نفع و نوع تحصیل (دانشگاه، کالج، کارآموزی).</li>
+  </ul>
+
+  <h3>ریسک‌ها و محدودیت‌ها</h3>
+  <ul>
+    <li>اگر فرزند ادامه‌ی تحصیل ندهد، کمک‌های دولتی باید بازگردانده شوند و رشد ممکن است مشمول مالیات و جریمه شود (مگر آنکه به RRSP منتقل شود — در صورت وجود فضا و شرایط).</li>
+    <li>سقف‌های واریز و کمک باید رعایت شوند تا جریمه ایجاد نشود.</li>
+  </ul>
+
+  <h4>سوءتفاهم‌های رایج</h4>
+  <p><strong>«اگر فرزندم دانشگاه نرود، پولم می‌سوزد.»</strong> — نادرست. اصل پول شما برمی‌گردد و راه‌هایی برای انتقال رشد به RRSP وجود دارد.</p>
+  <p><strong>«شروع زودهنگام فرقی نمی‌کند.»</strong> — کاملاً اشتباه. هرچه زودتر شروع کنید، کمک دولتی بیشتری در طول سال‌ها جمع می‌شود و قدرت بهره‌ی مرکب بیشتر عمل می‌کند.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>طرح فردی بهتر است یا خانوادگی؟</strong> طرح خانوادگی (Family Plan) برای چند فرزند انعطاف بیشتری در جابه‌جایی پول میان آن‌ها می‌دهد.</p>
+    <p><strong>پدربزرگ و مادربزرگ هم می‌توانند باز کنند؟</strong> بله، هر کسی می‌تواند به‌عنوان مالک طرح برای کودک حساب باز کند.</p>
+    <p><strong>اگر چند سال عقب افتادم چه؟</strong> امکان جبران کمک معوقه‌ی سال‌های گذشته تا حدی وجود دارد (معمولاً تا دو برابر سقف سالانه در یک سال).</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>RESP یکی از ساده‌ترین گفت‌وگوها برای ایجاد ارزش فوری است: «دولت حاضر است سالانه ۵۰۰ دلار به شما هدیه دهد؛ بیایید آن را از دست ندهیم.» این یک نقطه‌ی ورود عالی برای ساختن رابطه‌ی بلندمدت با خانواده‌های جوان است.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>والدین عاشق ایده‌ی «پول مجانی برای آینده‌ی فرزندم» هستند. این موضوع احساسی و انگیزه‌بخش است و معمولاً با استقبال گرم روبه‌رو می‌شود.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><span class="badge">مطالعه‌ی موردی</span> خانواده‌ای با نوزاد تازه‌متولدشده</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>خانواده‌ای با درآمد متوسط، صاحب فرزند اول شده‌اند و نمی‌دانند چگونه برای تحصیل او پس‌انداز کنند.</p>
+      <h5>تحلیل و استراتژی</h5>
+      <p>باز کردن RESP و واریز ماهانه‌ی حدود ۲۰۸ دلار (سالانه ۲٬۵۰۰ دلار) برای دریافت حداکثر کمک ۵۰۰ دلاری سالانه. سرمایه‌گذاری در ترکیبی رشدی در سال‌های اولیه و محافظه‌کارانه‌تر نزدیک به سن دانشگاه.</p>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>با شروع از بدو تولد، تا ۱۸ سالگی مجموع کمک‌های دولتی به سقف نزدیک می‌شود و بهره‌ی مرکب، صندوقی قابل‌توجه برای تحصیل می‌سازد.</p>
+    </div>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱۲</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>RESP کمک بلاعوض دولتی (۲۰٪) به ارمغان می‌آورد — پول مجانی.</li>
+        <li>شروع زودهنگام، کمک و بهره‌ی مرکب بیشتری ایجاد می‌کند.</li>
+        <li>اصل پول شما همیشه بدون مالیات بازمی‌گردد.</li>
+      </ul>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>تأخیر در شروع و از دست دادن کمک دولتی.</li>
+        <li>تصور اشتباه درباره‌ی «سوختن» پول در صورت ادامه‌ندادن تحصیل.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 13: FHSA ============ -->
+<section class="chapter" id="ch13">
+  <span class="chapter-tag">فصل ۱۳</span>
+  <h2>حساب پس‌انداز اولین خانه (FHSA)</h2>
+  <p class="lead">یک ابزار که بهترین ویژگی‌های RRSP و TFSA را برای خرید اولین خانه ترکیب می‌کند.</p>
+
+  <p>در بحث اهداف بزرگ، خرید اولین خانه را مطرح کردیم. ابزار نسبتاً جدیدی در کانادا وجود دارد که به‌طور خاص برای این هدف ساخته شده است: <strong>حساب پس‌انداز اولین خانه (FHSA — First Home Savings Account)</strong>.</p>
+
+  <div class="defn">
+    <span class="term">حساب پس‌انداز اولین خانه (FHSA)</span>
+    حسابی ثبت‌شده برای خریداران اولین خانه که واریز به آن مانند RRSP کسر مالیاتی دارد و برداشت آن برای خرید خانه‌ی واجد شرایط، مانند TFSA کاملاً معاف از مالیات است.
+  </div>
+
+  <h3>چرا منحصربه‌فرد است؟</h3>
+  <p>این حساب «بهترین هر دو دنیا» را ارائه می‌دهد: هم کسر مالیاتی هنگام واریز (مزیت RRSP) و هم برداشت معاف از مالیات (مزیت TFSA). هیچ ابزار دیگری این ترکیب را ندارد.</p>
+
+  <h3>چگونه کار می‌کند؟</h3>
+  <ul>
+    <li>سقف واریز سالانه به‌طور سنتی ۸٬۰۰۰ دلار و سقف مادام‌العمر ۴۰٬۰۰۰ دلار است.</li>
+    <li>فضای استفاده‌نشده تا حدی به سال بعد منتقل می‌شود.</li>
+    <li>واریزی، درآمد مشمول مالیات سال را کاهش می‌دهد.</li>
+    <li>برداشت برای خرید اولین خانه‌ی واجد شرایط، کاملاً بدون مالیات است.</li>
+    <li>اگر ظرف مدت مشخصی (به‌طور سنتی ۱۵ سال) برای خرید خانه استفاده نشود، می‌توان آن را بدون مالیات به RRSP منتقل کرد.</li>
+  </ul>
+
+  <h3>مزایا</h3>
+  <ul>
+    <li>کسر مالیاتی فوری مانند RRSP.</li>
+    <li>برداشت بدون مالیات مانند TFSA.</li>
+    <li>قابل ترکیب با برنامه‌ی خرید خانه از طریق RRSP (HBP) برای قدرت خرید بیشتر.</li>
+    <li>اگر خانه نخرید، پول هدر نمی‌رود؛ به RRSP منتقل می‌شود.</li>
+  </ul>
+
+  <h3>ریسک‌ها و محدودیت‌ها</h3>
+  <ul>
+    <li>فقط برای خریداران اولین خانه (تعریف قانونی واجد شرایط بودن باید بررسی شود).</li>
+    <li>محدودیت زمانی برای استفاده.</li>
+    <li>سقف واریز نسبتاً محدود است؛ برای پیش‌پرداخت‌های بزرگ باید با ابزارهای دیگر ترکیب شود.</li>
+  </ul>
+
+  <h4>سوءتفاهم‌های رایج</h4>
+  <p><strong>«FHSA و TFSA یکی هستند.»</strong> — خیر؛ FHSA کسر مالیاتی هنگام واریز دارد که TFSA ندارد.</p>
+  <p><strong>«اگر خانه نخرم پولم را از دست می‌دهم.»</strong> — نادرست؛ به RRSP منتقل می‌شود و فضای RRSP شما را مصرف نمی‌کند.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>می‌توانم FHSA و HBP را با هم استفاده کنم؟</strong> بله، ترکیب این دو قدرت خرید پیش‌پرداخت را به‌طور قابل‌توجهی افزایش می‌دهد.</p>
+    <p><strong>اول کدام را پر کنم: FHSA یا TFSA؟</strong> اگر قصد خرید خانه دارید، FHSA معمولاً اولویت دارد چون هم کسر مالیاتی و هم برداشت معاف را دارد.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>برای مهاجران تازه‌وارد و جوانانی که رؤیای خانه‌دار شدن دارند، FHSA یک ابزار قدرتمند و جذاب است. این موضوع را در گفت‌وگوی «اهداف بزرگ» حتماً مطرح کنید.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>مشتری از اینکه می‌تواند هم امروز مالیات کمتری بدهد و هم فردا خانه‌ای بدون مالیات بخرد، هیجان‌زده می‌شود — این یک پیشنهاد برد-برد است.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><span class="badge">مطالعه‌ی موردی</span> زوج جوان مستأجر</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>زوجی ۲۸ ساله، مستأجر، با درآمد خوب که تا سه سال دیگر قصد خرید خانه دارند.</p>
+      <h5>استراتژی</h5>
+      <p>هر دو نفر FHSA باز می‌کنند و سالانه حداکثر را واریز می‌کنند. این هم درآمد مشمول مالیاتشان را کاهش می‌دهد و هم پیش‌پرداخت معاف از مالیات می‌سازد. در صورت نیاز، با HBP ترکیب می‌شود.</p>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>طی سه سال، پیش‌پرداختی قابل‌توجه به‌علاوه‌ی صرفه‌جویی مالیاتی سالانه — و آغاز مسیر خانه‌دار شدن.</p>
+    </div>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱۳</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>FHSA = کسر مالیاتی RRSP + برداشت معاف TFSA.</li>
+        <li>برای خریداران اولین خانه؛ قابل ترکیب با HBP.</li>
+        <li>اگر خانه نخرید، به RRSP منتقل می‌شود.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 14: CPP / OAS ============ -->
+<section class="chapter" id="ch14">
+  <span class="chapter-tag">فصل ۱۴</span>
+  <h2>مستمری دولتی و زمان‌بندی آن (CPP و OAS)</h2>
+  <p class="lead">تصمیم درباره‌ی زمان شروع مستمری دولتی، یکی از مهم‌ترین تصمیم‌های بازنشستگی است.</p>
+
+  <p>در فصل بازنشستگی، منابع درآمد دولتی را فهرست کردیم. اکنون آن‌ها را به‌طور کامل می‌شکافیم، چون <strong>زمان‌بندی</strong> دریافت آن‌ها می‌تواند هزاران دلار تفاوت ایجاد کند.</p>
+
+  <div class="defn">
+    <span class="term">طرح مستمری کانادا (CPP — Canada Pension Plan)</span>
+    مستمری مبتنی بر اشتغال که بر اساس سال‌ها و میزان مشارکت فرد در طول دوران کار پرداخت می‌شود. (در کبک معادل آن QPP است.)
+  </div>
+  <div class="defn">
+    <span class="term">تأمین سالمندان (OAS — Old Age Security)</span>
+    مستمری مبتنی بر اقامت که به اکثر سالمندان واجد شرایط پرداخت می‌شود و به سابقه‌ی اشتغال وابسته نیست، اما در درآمدهای بالا مشمول بازپس‌گیری (Clawback) می‌شود.
+  </div>
+
+  <h3>چگونه کار می‌کنند؟</h3>
+  <ul>
+    <li><strong>CPP:</strong> می‌توان از سن ۶۰ سالگی زودتر (با کاهش دائمی مبلغ) یا تا ۷۰ سالگی دیرتر (با افزایش دائمی مبلغ) دریافت کرد. هر ماه تأخیر پس از ۶۵ سالگی، مبلغ را افزایش می‌دهد.</li>
+    <li><strong>OAS:</strong> معمولاً از ۶۵ سالگی شروع می‌شود و تأخیر در آن نیز مبلغ را افزایش می‌دهد. در درآمدهای بالا، بخشی یا تمام آن بازپس گرفته می‌شود.</li>
+    <li><strong>مکمل تضمین درآمد (GIS):</strong> برای سالمندان کم‌درآمد، پرداخت اضافی غیرمشمول مالیات.</li>
+  </ul>
+
+  <h3>قاعده‌ی تصمیم: زود بگیرم یا دیر؟</h3>
+  <p>این یک تصمیم شخصی است و به این عوامل بستگی دارد:</p>
+  <ul>
+    <li><strong>سلامت و طول عمر مورد انتظار:</strong> اگر سلامت خوبی دارید و سابقه‌ی طول عمر در خانواده هست، تأخیر معمولاً سودمندتر است.</li>
+    <li><strong>نیاز فوری به درآمد:</strong> اگر به پول نیاز دارید، شروع زودتر منطقی است.</li>
+    <li><strong>وضعیت مالیاتی:</strong> تأخیر می‌تواند به مدیریت پله‌های مالیاتی کمک کند.</li>
+    <li><strong>سایر منابع درآمد:</strong> اگر RRSP و TFSA کافی دارید، می‌توانید مستمری را به تأخیر بیندازید تا مبلغ تضمین‌شده‌ی مادام‌العمر بیشتری بگیرید.</li>
+  </ul>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> استراتژی پیشرفته: برداشت پلی (Bridging)</div>
+    <p>یک استراتژی رایج این است که در سال‌های اولیه‌ی بازنشستگی از RRSP/RRIF برداشت کنید و دریافت CPP و OAS را به تأخیر بیندازید. این کار هم مستمری دولتی بزرگ‌تری تضمین می‌کند و هم می‌تواند بازپس‌گیری OAS را در آینده کاهش دهد.</p>
+  </div>
+
+  <h3>مزایا و ریسک‌ها</h3>
+  <p><strong>مزیت تأخیر:</strong> درآمد تضمین‌شده‌ی مادام‌العمر بزرگ‌تر و محافظت در برابر طول عمر بالا. <strong>ریسک تأخیر:</strong> اگر زود فوت کنید، مبلغ کمتری دریافت کرده‌اید. این یک تصمیم بیمه‌ای در برابر «ریسک طول عمر» است.</p>
+
+  <h4>سوءتفاهم‌های رایج</h4>
+  <p><strong>«همیشه باید در ۶۵ سالگی شروع کنم.»</strong> — لزوماً نه؛ سن بهینه به شرایط فردی بستگی دارد.</p>
+  <p><strong>«OAS برای همه یکسان است.»</strong> — در درآمدهای بالا بازپس گرفته می‌شود، پس برنامه‌ریزی درآمد مهم است.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>اگر هنوز کار می‌کنم، باید CPP بگیرم؟</strong> ادامه‌ی کار و تأخیر در دریافت می‌تواند مستمری نهایی را افزایش دهد؛ بستگی به نیاز و مالیات دارد.</p>
+    <p><strong>آیا می‌توان CPP را با همسر تقسیم کرد؟</strong> امکان تقسیم مستمری میان زوجین برای کاهش مالیات خانوار وجود دارد.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>زمان‌بندی مستمری را به‌عنوان بخشی از یک «نقشه‌ی برداشت» کلی ببینید، نه یک تصمیم مجزا. ترکیب CPP، OAS، RRSP و TFSA را طوری بچینید که مالیات کمینه و دوام پول بیشینه شود.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>بسیاری از مشتریان از پیچیدگی این تصمیم می‌ترسند و پیش‌فرض «۶۵ سالگی» را انتخاب می‌کنند. نقش شما این است که با اعداد ساده نشان دهید چگونه تأخیر می‌تواند ارزشمند باشد.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><span class="badge">مطالعه‌ی موردی</span> بازنشسته‌ی سالم با پس‌انداز کافی</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>فردی ۶۴ ساله با سلامت خوب، RRSP قابل‌توجه و سابقه‌ی طول عمر خانوادگی.</p>
+      <h5>استراتژی</h5>
+      <p>در سال‌های ۶۵ تا ۷۰، از RRSP برداشت می‌کند و دریافت CPP و OAS را تا ۷۰ سالگی به تأخیر می‌اندازد تا مستمری تضمین‌شده‌ی بزرگ‌تری بگیرد.</p>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>درآمد مادام‌العمر تضمین‌شده‌ی بیشتر، کاهش موجودی RRSP (و در نتیجه کاهش مالیات اجباری آینده) و محافظت قوی در برابر طول عمر بالا.</p>
+    </div>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱۴</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>CPP مبتنی بر اشتغال است؛ OAS مبتنی بر اقامت و مشمول بازپس‌گیری در درآمد بالا.</li>
+        <li>تأخیر در دریافت، مبلغ مادام‌العمر را افزایش می‌دهد.</li>
+        <li>زمان‌بندی را در قالب یک نقشه‌ی برداشت کلی ببینید.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 15: CORPORATE / INCORPORATED ============ -->
+<section class="chapter" id="ch15">
+  <span class="chapter-tag">فصل ۱۵</span>
+  <h2>برنامه‌ریزی برای متخصصان شرکتی و صاحبان کسب‌وکار</h2>
+  <p class="lead">پزشکان، دندان‌پزشکان و صاحبان کسب‌وکار نیازهای پیچیده‌تری دارند که فرصت‌های بزرگ‌تری نیز می‌سازند.</p>
+
+  <p>سخنران بارها به پزشکان، دندان‌پزشکان و افراد دارای درآمد بالا اشاره کرد. این گروه، با ساختار <strong>شرکتی (Incorporation)</strong>، فرصت‌های برنامه‌ریزی منحصربه‌فردی دارند که هر مشاور حرفه‌ای باید با آن‌ها آشنا باشد.</p>
+
+  <div class="defn">
+    <span class="term">شرکت حرفه‌ای (Professional Corporation)</span>
+    ساختاری حقوقی که به متخصصان اجازه می‌دهد درآمد خود را درون یک شرکت دریافت کنند و از مزایای مالیاتی نگه‌داری درآمد در شرکت بهره ببرند.
+  </div>
+
+  <h3>چرا این موضوع مهم است؟</h3>
+  <p>وقتی درآمد بالاست، نرخ مالیات شخصی نیز بسیار بالاست. ساختار شرکتی به فرد اجازه می‌دهد بخشی از درآمد را با نرخ مالیاتی پایین‌تر شرکتی نگه دارد و سرمایه‌گذاری کند — یک مزیت بزرگ برای ساختن ثروت.</p>
+
+  <h3>چگونه کار می‌کند؟ ابزارهای کلیدی</h3>
+  <ul>
+    <li><strong>تأخیر مالیاتی (Tax Deferral):</strong> درآمد نگه‌داشته‌شده در شرکت با نرخ پایین‌تری مالیات می‌خورد و فضای بیشتری برای سرمایه‌گذاری باقی می‌گذارد.</li>
+    <li><strong>حقوق در برابر سود سهام (Salary vs. Dividends):</strong> ترکیب بهینه‌ی این دو، مالیات و فضای RRSP را مدیریت می‌کند.</li>
+    <li><strong>بیمه‌ی عمر متعلق به شرکت (Corporate-Owned Life Insurance):</strong> پرداخت حق‌بیمه با دلارهای کم‌مالیات شرکتی و انتقال مالیات‌کارآمد ثروت از طریق «حساب پرداخت سرمایه» (CDA — Capital Dividend Account).</li>
+    <li><strong>معافیت مادام‌العمر عایدی سرمایه (LCGE):</strong> هنگام فروش کسب‌وکار واجد شرایط، بخشی از سود می‌تواند معاف از مالیات باشد.</li>
+    <li><strong>طرح‌های بازنشستگی فردی (IPP):</strong> برای صاحبان درآمد بالا، جایگزینی قدرتمندتر از RRSP.</li>
+  </ul>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> حساب پرداخت سرمایه (CDA) — یک مزیت کلیدی</div>
+    <p>هنگام فوت صاحب شرکت، مزیت فوت بیمه‌ی متعلق به شرکت (پس از کسر هزینه‌ی پایه) می‌تواند از طریق CDA به‌صورت <strong>سود سهام معاف از مالیات</strong> به وراث پرداخت شود. این یکی از قدرتمندترین ابزارهای انتقال ثروت برای متخصصان شرکتی است.</p>
+  </div>
+
+  <h3>مزایا و ریسک‌ها</h3>
+  <p><strong>مزایا:</strong> تأخیر مالیاتی، انعطاف در دریافت درآمد، انتقال مالیات‌کارآمد ثروت. <strong>ریسک‌ها و محدودیت‌ها:</strong> پیچیدگی، هزینه‌های حسابداری و حقوقی، قوانین مربوط به درآمد سرمایه‌گذاری منفعل (Passive Income Rules) که می‌تواند مزیت نرخ پایین شرکت را کاهش دهد. همکاری با حسابدار و وکیل مالیاتی ضروری است.</p>
+
+  <h4>سوءتفاهم‌های رایج</h4>
+  <p><strong>«شرکتی شدن همیشه بهتر است.»</strong> — نه؛ تنها وقتی منطقی است که درآمد فراتر از نیاز زندگی باشد و بتوان مازاد را نگه داشت.</p>
+  <p><strong>«درون شرکت هر سرمایه‌گذاری مالیات یکسانی دارد.»</strong> — نادرست؛ درآمد منفعل بالا می‌تواند مزیت مالیاتی شرکت را محدود کند.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>آیا بیمه‌ی متعلق به شرکت بهتر از شخصی است؟</strong> برای انتقال ثروت و پرداخت حق‌بیمه با دلار کم‌مالیات، اغلب بله؛ اما به ساختار فرد بستگی دارد.</p>
+    <p><strong>چه زمانی IPP منطقی است؟</strong> معمولاً برای افراد بالای ۴۰ سال با درآمد بالا که می‌خواهند پس‌انداز بازنشستگی بیشتری از سقف RRSP داشته باشند.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>این مشتریان ارزشمندترین روابط شما هستند، اما نیاز به کار تیمی با حسابدار و وکیل دارند. نقش شما هماهنگ‌کننده‌ی استراتژی بیمه و سرمایه‌گذاری در کنار این متخصصان است. هرگز فراتر از حوزه‌ی صلاحیت خود مالیاتی نسخه نپیچید.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>متخصص پردرآمد اغلب احساس می‌کند «بیش از حد مالیات می‌دهم». نشان‌دادن یک استراتژی منسجم که مالیات را قانونی کاهش می‌دهد، اعتماد و وفاداری عمیقی ایجاد می‌کند.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><span class="badge">مطالعه‌ی موردی</span> دندان‌پزشک شرکتی با مازاد نقدینگی</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>دندان‌پزشکی ۴۸ ساله با شرکت حرفه‌ای، درآمدی بسیار فراتر از نیاز زندگی و مازاد نقدینگی قابل‌توجه در شرکت.</p>
+      <h5>چالش‌ها</h5>
+      <ul>
+        <li>انباشت درآمد منفعل بالا در شرکت و خطر کاهش مزیت مالیاتی.</li>
+        <li>نیاز به انتقال مالیات‌کارآمد ثروت به فرزندان.</li>
+      </ul>
+      <h5>استراتژی</h5>
+      <ul>
+        <li>استفاده از بیمه‌ی عمر دائمی متعلق به شرکت برای تبدیل دارایی مشمول مالیات به انتقال معاف از طریق CDA.</li>
+        <li>راه‌اندازی IPP برای افزایش پس‌انداز بازنشستگی.</li>
+        <li>هماهنگی با حسابدار برای ترکیب بهینه‌ی حقوق و سود سهام.</li>
+      </ul>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>کاهش مالیات جاری، رشد مالیات‌کارآمد مازاد و انتقال بخش بزرگی از ثروت به نسل بعد به‌صورت معاف از مالیات.</p>
+    </div>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱۵</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>ساختار شرکتی، تأخیر مالیاتی و انعطاف درآمد ایجاد می‌کند.</li>
+        <li>بیمه‌ی متعلق به شرکت + CDA = انتقال ثروت معاف از مالیات.</li>
+        <li>همیشه با حسابدار و وکیل مالیاتی کار تیمی کنید.</li>
+      </ul>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>شرکتی شدن بدون نیاز واقعی.</li>
+        <li>نادیده‌گرفتن قوانین درآمد منفعل.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 16: PROBATE / TAX AT DEATH ============ -->
+<section class="chapter" id="ch16">
+  <span class="chapter-tag">فصل ۱۶</span>
+  <h2>مکانیک مالیات و انحصار وراثت هنگام فوت</h2>
+  <p class="lead">برای آنکه «واگذاری فرضی» را عمیقاً بفهمید، باید مکانیک پشت آن را بشناسید.</p>
+
+  <p>در فصل حفاظت از دارایی، مفهوم <strong>واگذاری فرضی</strong> و هزینه‌های انتقال را معرفی کردیم. این فصل، مکانیک دقیق آن را برای مشاور حرفه‌ای می‌شکافد.</p>
+
+  <h3>سه لایه‌ی هزینه هنگام فوت</h3>
+  <ol>
+    <li><strong>مالیات نهایی بر درآمد:</strong> در سال فوت، تمام درآمدها و واگذاری فرضی دارایی‌ها محاسبه می‌شود.</li>
+    <li><strong>هزینه‌ی انحصار وراثت (Probate):</strong> هزینه‌ای که برای تأیید رسمی وصیت‌نامه پرداخت می‌شود و در استان‌های مختلف متفاوت است.</li>
+    <li><strong>هزینه‌های اداری:</strong> حقوقی، حسابداری، وصی و دادگاه — که مجموعاً می‌تواند ۷ تا ۱۵ درصد ماترک باشد.</li>
+  </ol>
+
+  <div class="defn">
+    <span class="term">واگذاری فرضی (Deemed Disposition)</span>
+    قانون فرض می‌کند فرد بلافاصله پیش از فوت، تمام دارایی‌های سرمایه‌ای خود را به <strong>ارزش بازار</strong> فروخته است. سود انباشته (تفاوت ارزش بازار و بهای تمام‌شده) مشمول مالیات بر عایدی سرمایه می‌شود.
+  </div>
+
+  <div class="box warn">
+    <div class="box-title"><span class="ic">⚠</span> مثال عددی: رشد ۳ تا ۶ برابری</div>
+    <p>فرض کنید ملکی که سال‌ها پیش خریداری شده، اکنون ۳ تا ۶ برابر رشد کرده است. کل این رشد به‌عنوان واگذاری فرضی در سال فوت مشمول مالیات می‌شود. اگر نقدینگی کافی نباشد، وراث ممکن است مجبور شوند همان ملک یا دارایی‌های دیگر را با عجله و در زمان نامناسب بفروشند تا مالیات را بپردازند.</p>
+  </div>
+
+  <h3>چگونه این هزینه‌ها را کاهش یا مدیریت کنیم؟</h3>
+  <ul>
+    <li><strong>تعیین ذی‌نفع مستقیم:</strong> دارایی‌هایی مانند بیمه‌ی عمر، RRSP و TFSA با ذی‌نفع تعیین‌شده، خارج از ماترک منتقل می‌شوند و از انحصار وراثت معاف‌اند.</li>
+    <li><strong>انتقال به همسر (Spousal Rollover):</strong> انتقال دارایی به همسر معمولاً مالیات را تا فوت دومی به تعویق می‌اندازد.</li>
+    <li><strong>نقدینگی بیمه‌ای:</strong> بیمه‌ی عمر، نقدینگی فوری و معاف از مالیات برای پرداخت این هزینه‌ها فراهم می‌کند.</li>
+    <li><strong>مالکیت مشترک و تراست:</strong> ابزارهایی برای کاهش ماترک مشمول انحصار وراثت (با مشورت وکیل).</li>
+  </ul>
+
+  <div class="box key">
+    <div class="box-title"><span class="ic">◆</span> چرا بیمه راهکار طلایی است؟</div>
+    <p>بیمه‌ی عمر دقیقاً در لحظه‌ای که نیاز است، نقدینگی معاف از مالیات ایجاد می‌کند. این یعنی وراث بدون فشار فروش، می‌توانند مالیات و هزینه‌ها را بپردازند و دارایی‌های ارزشمند (خانه، کسب‌وکار، املاک) را حفظ کنند.</p>
+  </div>
+
+  <h4>سوءتفاهم‌های رایج</h4>
+  <p><strong>«در کانادا مالیات بر ارث نداریم.»</strong> — درست است که «مالیات بر ارث» مستقیم نداریم، اما واگذاری فرضی عملاً همان نقش را ایفا می‌کند.</p>
+  <p><strong>«محل سکونت اصلی همیشه معاف است.»</strong> — معافیت محل سکونت اصلی وجود دارد، اما املاک دوم و سرمایه‌گذاری‌ها مشمول می‌شوند.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>RRSP هنگام فوت چه می‌شود؟</strong> اگر ذی‌نفع همسر باشد، معمولاً بدون مالیات منتقل می‌شود؛ در غیر این صورت کل مبلغ به‌عنوان درآمد سال فوت مشمول مالیات سنگین می‌شود.</p>
+    <p><strong>آیا تعیین ذی‌نفع از انحصار وراثت جلوگیری می‌کند؟</strong> بله، دارایی‌های با ذی‌نفع مستقیم معمولاً خارج از ماترک و معاف از هزینه‌ی انحصار وراثت منتقل می‌شوند.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>این فصل به شما اجازه می‌دهد ارزش بیمه را با اعداد واقعی نشان دهید. وقتی مشتری می‌بیند که نبود نقدینگی می‌تواند خانواده را مجبور به فروش خانه کند، اهمیت برنامه‌ریزی روشن می‌شود.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>مشتریان معمولاً از وجود این هزینه‌ها بی‌خبرند. آگاهی، آن‌ها را از حالت انفعال به برنامه‌ریزی فعال می‌برد — برای حفظ آنچه ساخته‌اند.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><span class="badge">مطالعه‌ی موردی</span> صاحب املاک با سود انباشته‌ی بالا</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>فردی ۷۰ ساله با یک ملک سرمایه‌گذاری که از زمان خرید چهار برابر شده و یک محل سکونت اصلی.</p>
+      <h5>چالش</h5>
+      <p>هنگام فوت، واگذاری فرضی ملک سرمایه‌گذاری مالیات سنگینی ایجاد می‌کند و نقدینگی کافی برای پرداخت آن وجود ندارد.</p>
+      <h5>استراتژی</h5>
+      <p>خرید بیمه‌ی عمر دائمی به مبلغی معادل مالیات برآوردشده، تا وراث بدون فروش ملک بتوانند مالیات را بپردازند.</p>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>ملک در خانواده باقی می‌ماند، مالیات با نقدینگی بیمه پرداخت می‌شود و انتقال ثروت روان انجام می‌گیرد.</p>
+    </div>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱۶</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>سه لایه‌ی هزینه: مالیات نهایی، انحصار وراثت، هزینه‌های اداری.</li>
+        <li>واگذاری فرضی عملاً نقش مالیات بر ارث را ایفا می‌کند.</li>
+        <li>تعیین ذی‌نفع و نقدینگی بیمه‌ای، کلید مدیریت این هزینه‌هاست.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 17: DISABILITY & CI ============ -->
+<section class="chapter" id="ch17">
+  <span class="chapter-tag">فصل ۱۷</span>
+  <h2>بیمه‌ی ازکارافتادگی و بیماری‌های خاص — به‌طور عمیق</h2>
+  <p class="lead">احتمال ازکارافتادگی در سنین کاری، بیش از احتمال فوت است؛ اما اغلب نادیده گرفته می‌شود.</p>
+
+  <p>در فصل حفاظت از درآمد، این دو بیمه را معرفی کردیم. اکنون آن‌ها را به‌عنوان ستون‌های مستقل حفاظت، به‌طور کامل می‌شکافیم.</p>
+
+  <h3>بخش اول: بیمه‌ی ازکارافتادگی</h3>
+  <div class="defn">
+    <span class="term">بیمه‌ی ازکارافتادگی (Disability Insurance)</span>
+    بیمه‌ای که اگر فرد به دلیل بیماری یا حادثه نتواند کار کند، درصدی از درآمد او (معمولاً ۶۰ تا ۸۵ درصد) را به‌صورت ماهانه جایگزین می‌کند.
+  </div>
+
+  <h4>چگونه کار می‌کند؟ مفاهیم کلیدی</h4>
+  <ul>
+    <li><strong>دوره‌ی انتظار (Waiting/Elimination Period):</strong> مدتی که باید پیش از شروع پرداخت‌ها بگذرد (مثلاً ۹۰ روز).</li>
+    <li><strong>دوره‌ی مزایا (Benefit Period):</strong> مدتی که مزایا پرداخت می‌شود (مثلاً تا ۶۵ سالگی).</li>
+    <li><strong>تعریف ازکارافتادگی:</strong> «شغل خودِ فرد» (Own Occupation) در برابر «هر شغلی» (Any Occupation) — تعریف «شغل خود» پوشش قوی‌تری است.</li>
+    <li><strong>مالیات مزایا:</strong> اگر حق‌بیمه را خودتان با دلار پس از مالیات بپردازید، مزایا معاف از مالیات است.</li>
+  </ul>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> چرا بیمه‌ی گروهی کارفرما کافی نیست؟</div>
+    <p>پوشش گروهی کارفرما معمولاً محدود است، با تغییر شغل از بین می‌رود و اغلب تعریف «هر شغلی» را به کار می‌برد. پوشش شخصی، قابل‌حمل و معمولاً قوی‌تر است.</p>
+  </div>
+
+  <h3>بخش دوم: بیمه‌ی بیماری‌های خاص</h3>
+  <div class="defn">
+    <span class="term">بیمه‌ی بیماری‌های خاص (Critical Illness Insurance)</span>
+    بیمه‌ای که در صورت تشخیص یکی از بیماری‌های پوشش‌داده‌شده (مانند سرطان، سکته‌ی قلبی، سکته‌ی مغزی)، یک <strong>مبلغ یکجای معاف از مالیات</strong> به بیمه‌شده می‌پردازد.
+  </div>
+
+  <h4>تفاوت کلیدی با ازکارافتادگی</h4>
+  <p>بیمه‌ی ازکارافتادگی <em>درآمد</em> را به‌صورت ماهانه جایگزین می‌کند؛ بیمه‌ی بیماری‌های خاص یک <em>مبلغ یکجا</em> می‌دهد که می‌توان آزادانه برای هر چیزی استفاده کرد: درمان خارج از کشور، بازپرداخت بدهی، یا جبران درآمد همسری که برای مراقبت کار را ترک کرده است.</p>
+
+  <div class="box key">
+    <div class="box-title"><span class="ic">◆</span> ویژگی بازگشت حق‌بیمه (Return of Premium)</div>
+    <p>برخی بیمه‌های بیماری‌های خاص گزینه‌ای دارند که اگر هیچ ادعایی نشود، حق‌بیمه‌ها در پایان بازمی‌گردد. این، اعتراض رایج «اگر بیمار نشوم پولم هدر می‌رود» را پاسخ می‌دهد.</p>
+  </div>
+
+  <h3>مزایا و ریسک‌ها</h3>
+  <p><strong>مزایا:</strong> حفاظت از سبک زندگی، آزادی استفاده از مبلغ، آرامش خاطر. <strong>ریسک‌ها و محدودیت‌ها:</strong> استثنائات، دوره‌ی انتظار برای برخی بیماری‌ها، و لزوم سلامت کافی هنگام درخواست. هرچه زودتر و سالم‌تر اقدام شود، هزینه کمتر و پذیرش آسان‌تر است.</p>
+
+  <h4>سوءتفاهم‌های رایج</h4>
+  <p><strong>«من بیمه‌ی درمان دارم، پس کافی است.»</strong> — بیمه‌ی درمان هزینه‌ی پزشکی را می‌دهد، نه جبران درآمد یا هزینه‌های جانبی زندگی.</p>
+  <p><strong>«ازکارافتادگی برای من پیش نمی‌آید.»</strong> — آمار نشان می‌دهد احتمال ازکارافتادگی طولانی در سنین کاری، قابل‌توجه و بیش از تصور عموم است.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>کدام اولویت دارد: ازکارافتادگی یا بیماری‌های خاص؟</strong> برای اکثر افراد شاغل، حفاظت از جریان درآمد (ازکارافتادگی) پایه است؛ بیماری‌های خاص مکمل قدرتمند آن است.</p>
+    <p><strong>چه مقدار پوشش ازکارافتادگی لازم است؟</strong> معمولاً تا حدی که بخش عمده‌ی درآمد خالص فعلی را جایگزین کند.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>این دو بیمه اغلب در گفت‌وگوها فراموش می‌شوند چون «فروش» آن‌ها از بیمه‌ی عمر سخت‌تر است. اما مشاور جامع آن‌ها را مطرح می‌کند، چون احتمال استفاده از آن‌ها در سنین کاری بالاست.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>مشتری معمولاً به فوت فکر می‌کند اما نه به «زنده ماندن اما ناتوان از کار». روشن‌کردن این سناریو، نیاز واقعی را آشکار می‌کند.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><span class="badge">مطالعه‌ی موردی</span> مهندس ۳۵ ساله‌ی پردرآمد</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>مهندسی مجرد با درآمد بالا و وام مسکن، که تمام سبک زندگی‌اش به درآمدش وابسته است.</p>
+      <h5>چالش</h5>
+      <p>چون مجرد است فکر می‌کند به بیمه نیازی ندارد، اما اگر ازکارافتاده شود، هیچ منبع جایگزینی برای پرداخت وام و هزینه‌ها ندارد.</p>
+      <h5>استراتژی</h5>
+      <ul>
+        <li>بیمه‌ی ازکارافتادگی با تعریف «شغل خود» و دوره‌ی مزایا تا ۶۵ سالگی.</li>
+        <li>بیمه‌ی بیماری‌های خاص با گزینه‌ی بازگشت حق‌بیمه.</li>
+      </ul>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>درآمد و سبک زندگی او در برابر ناتوانی محافظت می‌شود و در صورت نبود ادعا، حق‌بیمه‌ها بازمی‌گردد.</p>
+    </div>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱۷</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>ازکارافتادگی درآمد ماهانه را جایگزین می‌کند؛ بیماری‌های خاص مبلغ یکجا می‌دهد.</li>
+        <li>پوشش شخصی قوی‌تر و قابل‌حمل‌تر از پوشش گروهی است.</li>
+        <li>اقدام زودهنگام و در سلامت، هزینه را کاهش و پذیرش را آسان می‌کند.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CHAPTER 18: COMPLIANCE / KYC ============ -->
+<section class="chapter" id="ch18">
+  <span class="chapter-tag">فصل ۱۸</span>
+  <h2>انطباق، شناخت مشتری و اخلاق حرفه‌ای</h2>
+  <p class="lead">نهادهای ناظر روزبه‌روز بیشتر بر کیفیت گفت‌وگوی مشاور با مشتری تمرکز می‌کنند. این فصل، شما را محافظت می‌کند.</p>
+
+  <p>سخنران بارها بر اهمیت <strong>یادداشت‌برداری</strong>، <strong>مستندسازی</strong> و توجه نهادهای ناظر تأکید کرد. این فصل، آن نکات پراکنده را به یک چارچوب حرفه‌ای انطباق تبدیل می‌کند.</p>
+
+  <h3>شناخت مشتری (KYC) و شناخت محصول (KYP)</h3>
+  <div class="defn">
+    <span class="term">شناخت مشتری (KYC — Know Your Client)</span>
+    تعهد حرفه‌ای و قانونی مشاور به جمع‌آوری و ثبت اطلاعات کامل مشتری: اهداف، افق زمانی، تحمل ریسک، وضعیت مالی و دانش سرمایه‌گذاری.
+  </div>
+  <div class="defn">
+    <span class="term">شناخت محصول (KYP — Know Your Product)</span>
+    تعهد مشاور به درک کامل ویژگی‌ها، هزینه‌ها و ریسک‌های هر محصولی که توصیه می‌کند.
+  </div>
+
+  <h3>اصل «تناسب» و «بهترین منافع مشتری»</h3>
+  <p>هر توصیه باید با وضعیت مشتری <strong>متناسب (Suitable)</strong> باشد و در <strong>بهترین منافع مشتری (Client's Best Interest)</strong> ارائه شود. این همان چیزی است که سخنران با تأکید بر «گفت‌وگوی باکیفیت» و «آموزش به‌جای فروش فشاری» به آن اشاره می‌کرد.</p>
+
+  <h3>چرا مستندسازی حیاتی است؟</h3>
+  <p>سخنران گفت: «مهم نیست مشتری اقدام کند یا نه؛ مهم این است که شما گفت‌وگو را انجام داده و ثبت کرده‌اید.» این دقیقاً اصل انطباق است:</p>
+  <ul>
+    <li>هر جلسه را یادداشت کنید: چه مطرح شد، چه توصیه شد، تصمیم مشتری چه بود.</li>
+    <li>اگر مشتری راهکاری را رد کرد، آن را نیز ثبت کنید.</li>
+    <li>این مستندات، هم مشتری و هم شما را محافظت می‌کند.</li>
+  </ul>
+
+  <div class="box key">
+    <div class="box-title"><span class="ic">◆</span> پرونده‌ی مشتری، سپر شماست</div>
+    <p>اگر روزی نهاد ناظر بپرسد «آیا تمام نیازهای مشتری را بررسی کردی؟»، یک پرونده‌ی کامل و یادداشت‌برداری‌شده بهترین پاسخ شماست. این همان دلیلی است که چارچوب هفت‌حوزه‌ای را مستند طی می‌کنیم.</p>
+  </div>
+
+  <h3>اخلاق در فروش آموزشی</h3>
+  <ul>
+    <li><strong>شفافیت کامل:</strong> هزینه‌ها، کمیسیون‌ها و محدودیت‌ها را صادقانه بیان کنید.</li>
+    <li><strong>اولویت با مشتری:</strong> هرگز محصولی نفروشید که به نفع مشتری نیست.</li>
+    <li><strong>توالی درست:</strong> پایه را پیش از استراتژی‌های پیشرفته بسازید.</li>
+    <li><strong>پرهیز از فشار:</strong> آموزش دهید، تصمیم را به مشتری بسپارید.</li>
+  </ul>
+
+  <h4>سوءتفاهم‌های رایج</h4>
+  <p><strong>«انطباق فقط کاغذبازی است.»</strong> — نه؛ انطباق، چارچوبی است که هم مشتری و هم اعتبار حرفه‌ای شما را حفظ می‌کند.</p>
+  <p><strong>«اگر مشتری راضی است، مستندسازی لازم نیست.»</strong> — نادرست؛ مستندسازی مستقل از رضایت لحظه‌ای، یک الزام حرفه‌ای است.</p>
+
+  <div class="box note">
+    <div class="box-title"><span class="ic">✦</span> پرسش‌های پرتکرار (FAQ)</div>
+    <p><strong>اگر مشتری اطلاعاتش را ندهد چه؟</strong> توصیه‌ی متناسب بدون اطلاعات کامل دشوار است؛ اهمیت آن را توضیح دهید و عدم همکاری را ثبت کنید.</p>
+    <p><strong>هر چند وقت باید KYC را به‌روز کنم؟</strong> هنگام تغییرات مهم زندگی مشتری (ازدواج، تولد فرزند، تغییر شغل) و به‌صورت دوره‌ای.</p>
+  </div>
+
+  <div class="box advisor">
+    <div class="box-title"><span class="ic">◈</span> دیدگاه مشاور</div>
+    <p>انطباق را نه به‌عنوان مانع، بلکه به‌عنوان نشانه‌ی حرفه‌ای‌گری ببینید. مشاوری که منظم مستند می‌کند، هم بهتر خدمت می‌کند و هم در برابر هر بازرسی آماده است.</p>
+  </div>
+  <div class="box client">
+    <div class="box-title"><span class="ic">♥</span> دیدگاه مشتری</div>
+    <p>مشتری وقتی می‌بیند مشاور منظم یادداشت می‌کند و فرآیند روشنی دارد، احساس امنیت و اعتماد بیشتری می‌کند — این خودش بخشی از تجربه‌ی حرفه‌ای است.</p>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><span class="badge">مطالعه‌ی موردی</span> مشاوری که با مستندسازی نجات یافت</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>مشاوری به یک خانواده تمام هفت حوزه را پیشنهاد داد، اما خانواده تنها بیمه‌ی عمر را پذیرفت و سرمایه‌گذاری را رد کرد.</p>
+      <h5>چالش</h5>
+      <p>سال‌ها بعد، خانواده شکایت کرد که «چرا درباره‌ی سرمایه‌گذاری به ما نگفتی؟»</p>
+      <h5>تحلیل و نتیجه</h5>
+      <p>چون مشاور هر جلسه را با دقت یادداشت کرده و رد پیشنهاد سرمایه‌گذاری توسط مشتری را ثبت کرده بود، توانست نشان دهد که وظیفه‌ی حرفه‌ای خود را کامل انجام داده است. مستندسازی، اعتبار او را حفظ کرد.</p>
+    </div>
+  </div>
+
+  <div class="review">
+    <div class="review-inner">
+      <div class="review-title"><span>◆</span> جمع‌بندی فصل ۱۸</div>
+      <h4>نکات کلیدی</h4>
+      <ul>
+        <li>KYC و KYP پایه‌ی هر توصیه‌ی متناسب‌اند.</li>
+        <li>هر توصیه باید در بهترین منافع مشتری و مستند باشد.</li>
+        <li>پرونده‌ی کامل مشتری، سپر حرفه‌ای شماست.</li>
+        <li>اخلاق و شفافیت، قلب فروش آموزشی است.</li>
+      </ul>
+      <h4>اشتباهات رایج</h4>
+      <ul>
+        <li>کم‌اهمیت شمردن مستندسازی.</li>
+        <li>توصیه بدون شناخت کامل مشتری یا محصول.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="chapter" id="cases">
+  <span class="chapter-tag">فصل ۱۹</span>
+  <h2>مطالعات موردی جامع</h2>
+  <p class="lead">نظریه بدون کاربرد، بی‌ارزش است. در این فصل، چارچوب را در سناریوهای واقعی به کار می‌بریم.</p>
+
+  <!-- Case 1 -->
+  <div class="case">
+    <div class="case-head"><span class="badge">مورد ۱</span> خانواده‌ی جوان با وام مسکن</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>علی (۳۲ ساله) و سارا (۳۰ ساله) تازه خانه‌ای یک‌میلیون‌دلاری با وام مسکن ۸۰۰ هزار دلاری خریده‌اند. هر دو شاغل‌اند؛ درآمد علی کمی بالاتر است. یک فرزند یک‌ساله دارند و تقریباً هیچ پس‌اندازی ندارند.</p>
+      <h5>چالش‌ها</h5>
+      <ul>
+        <li>وام بر اساس درآمد ترکیبی هر دو تأیید شده است.</li>
+        <li>صندوق اضطراری وجود ندارد.</li>
+        <li>هیچ حفاظتی در برابر فوت یا ازکارافتادگی ندارند.</li>
+      </ul>
+      <h5>تحلیل</h5>
+      <p>اگر یکی از آن‌ها فوت کند، تست ۹۰ روزه‌ی بانک فعال می‌شود و بازمانده به‌احتمال زیاد مجبور به فروش خانه خواهد بود. اولویت مطلق، حفاظت است.</p>
+      <h5>استراتژی پیشنهادی</h5>
+      <ul>
+        <li><strong>بیمه‌ی عمر مدت‌دار</strong> به مبلغ پوشش وام برای هر دو نفر (تا سن ۶۵).</li>
+        <li><strong>بیمه‌ی ازکارافتادگی</strong> برای حفظ درآمد در صورت ناتوانی.</li>
+        <li>شروع یک <strong>صندوق اضطراری</strong> با هدف ۳ تا ۶ ماه هزینه در بخشی از TFSA.</li>
+        <li>جلسه‌ی دوم برای شروع پس‌انداز تحصیلی فرزند.</li>
+      </ul>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>خانواده در برابر سه خطر اصلی محافظت می‌شود، خانه ایمن می‌ماند و پایه‌ی مالی محکمی برای رشد آینده ساخته می‌شود.</p>
+    </div>
+  </div>
+
+  <!-- Case 2 -->
+  <div class="case">
+    <div class="case-head"><span class="badge">مورد ۲</span> مهاجر تازه‌وارد</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>رضا، مهاجری ۳۸ ساله که دو سال پیش وارد شده، به‌تازگی شغل پایداری یافته است. فضای استفاده‌نشده‌ی قابل‌توجهی در TFSA و RRSP دارد. با مفاهیم مالی محلی آشنا نیست.</p>
+      <h5>چالش‌ها</h5>
+      <ul>
+        <li>ناآشنایی با ابزارهای مالیاتی محلی (TFSA, RRSP).</li>
+        <li>نبود حفاظت بیمه‌ای.</li>
+        <li>نیاز به ساختن سواد مالی از پایه.</li>
+      </ul>
+      <h5>تحلیل</h5>
+      <p>رضا یک فرصت بزرگ دارد: فضای انباشته‌ی TFSA و RRSP. اما ابتدا باید حفاظت پایه برقرار شود و سپس آموزش گام‌به‌گام انجام گیرد.</p>
+      <h5>استراتژی پیشنهادی</h5>
+      <ul>
+        <li>آموزش تفاوت TFSA (معاف از مالیات) و RRSP (مالیات معوق).</li>
+        <li>برقراری بیمه‌ی عمر مدت‌دار و بیمه‌ی بیماری‌های خاص.</li>
+        <li>استفاده از بخشی از فضای TFSA برای صندوق اضطراری و بخش دیگر برای رشد بلندمدت.</li>
+        <li>شروع واریز به RRSP و استفاده‌ی هوشمندانه از بازگشت مالیاتی.</li>
+      </ul>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>رضا سواد مالی کسب می‌کند، در برابر خطرها محافظت می‌شود و از فضای ارزشمند معاف از مالیات خود به‌درستی بهره می‌برد.</p>
+    </div>
+  </div>
+
+  <!-- Case 3 -->
+  <div class="case">
+    <div class="case-head"><span class="badge">مورد ۳</span> پزشک شرکتی (Incorporated Physician)</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>دکتر مریم (۴۵ ساله)، پزشکی با درآمد بالا که فعالیت خود را به‌صورت شرکتی (Incorporated) انجام می‌دهد. مالیات بالایی می‌پردازد و به دنبال راه‌هایی برای رشد مالیات‌کارآمد ثروت و انتقال آن است.</p>
+      <h5>چالش‌ها</h5>
+      <ul>
+        <li>نرخ مالیاتی بسیار بالا.</li>
+        <li>دارایی‌های قابل‌توجه که در آینده مشمول واگذاری فرضی خواهند شد.</li>
+        <li>نیاز به برابرسازی ماترک میان دو فرزند.</li>
+      </ul>
+      <h5>تحلیل</h5>
+      <p>دکتر مریم پایه‌ی حفاظت و پس‌انداز را دارد؛ او یک نامزد ایده‌آل برای استراتژی‌های پیشرفته است: بیمه‌ی دائمی با ارزش نقدی و برنامه‌ریزی ماترک.</p>
+      <h5>استراتژی پیشنهادی</h5>
+      <ul>
+        <li><strong>بیمه‌ی عمر دائمی</strong> برای ساختن ارزش نقدی مالیات‌کارآمد و پوشش هزینه‌های انتقال ماترک.</li>
+        <li><strong>استراتژی وثیقه‌ای</strong> برای تقویت درآمد بازنشستگی بدون مالیات.</li>
+        <li><strong>برابرسازی ماترک</strong> برای تقسیم عادلانه میان فرزندان.</li>
+        <li>حداکثرسازی TFSA و RRSP در کنار سرمایه‌گذاری‌های غیرثبت‌شده.</li>
+      </ul>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>کاهش بار مالیاتی، ایجاد نقدینگی برای ماترک، تقویت بازنشستگی و انتقال عادلانه و بدون مالیات ثروت به نسل بعد.</p>
+    </div>
+  </div>
+
+  <!-- Case 4 -->
+  <div class="case">
+    <div class="case-head"><span class="badge">مورد ۴</span> صاحب کسب‌وکار با دو فرزند</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>آقای کریمی (۵۲ ساله) صاحب یک کسب‌وکار موفق است. یکی از فرزندانش در کسب‌وکار فعال است و دیگری مسیر متفاوتی دارد. می‌خواهد ارث را عادلانه تقسیم کند.</p>
+      <h5>چالش‌ها</h5>
+      <ul>
+        <li>کسب‌وکار قابل‌تقسیم نیست و باید به فرزند فعال برسد.</li>
+        <li>وام‌های کسب‌وکار وجود دارد.</li>
+        <li>نیاز به عدالت میان دو فرزند.</li>
+      </ul>
+      <h5>تحلیل</h5>
+      <p>سپردن کل کسب‌وکار به یک فرزند، فرزند دیگر را محروم می‌کند. تکه‌تکه‌کردن کسب‌وکار نیز آن را نابود می‌کند. راهکار، استفاده از بیمه است.</p>
+      <h5>استراتژی پیشنهادی</h5>
+      <ul>
+        <li><strong>بیمه‌ی عمر مدت‌دار</strong> برای پوشش وام‌های کسب‌وکار.</li>
+        <li><strong>بیمه‌ی عمر دائمی</strong> برای <strong>برابرسازی ماترک</strong>: کسب‌وکار به فرزند فعال، مبلغ بیمه به فرزند دیگر.</li>
+        <li>برنامه‌ریزی ذی‌نفعان و تراست برای انتقال روان.</li>
+      </ul>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>کسب‌وکار سالم باقی می‌ماند، هر دو فرزند به‌عدالت سهم می‌برند و وام‌ها پوشش داده می‌شوند.</p>
+    </div>
+  </div>
+
+  <!-- Case 5 -->
+  <div class="case">
+    <div class="case-head"><span class="badge">مورد ۵</span> بازنشسته‌ی نزدیک به دوران بازنشستگی</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>خانم احمدی (۶۰ ساله) پنج سال تا بازنشستگی فاصله دارد. RRSP قابل‌توجهی دارد اما نگران مالیات برداشت و دوام پولش در بازنشستگی است. بخشی از پولش را در یک سهم تکی از دست داده است.</p>
+      <h5>چالش‌ها</h5>
+      <ul>
+        <li>تمرکز ریسک در یک سهم تکی.</li>
+        <li>مالیات بالای برداشت از RRSP.</li>
+        <li>نگرانی از دوام پول در طول بازنشستگی.</li>
+      </ul>
+      <h5>تحلیل</h5>
+      <p>پرتفوی او نیازمند تنوع‌بخشی است. باید منابع درآمد بازنشستگی (CPP، RRSP، TFSA) را به‌گونه‌ای ترکیب کرد که بار مالیاتی کمینه و دوام پول بیشینه شود.</p>
+      <h5>استراتژی پیشنهادی</h5>
+      <ul>
+        <li>تنوع‌بخشی پرتفوی از سهم تکی به صندوق‌های متوازن/تفکیک‌شده با MER پایین.</li>
+        <li>برنامه‌ریزی ترتیب برداشت (Withdrawal Sequencing) برای کمینه‌کردن مالیات.</li>
+        <li>استفاده از TFSA معاف از مالیات به‌عنوان منبع انعطاف‌پذیر.</li>
+        <li>تعیین سن و درآمد ماهانه‌ی هدف بازنشستگی به‌صورت دقیق.</li>
+      </ul>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>ریسک کاهش می‌یابد، بار مالیاتی بهینه می‌شود و خانم احمدی اطمینان می‌یابد که پولش به اندازه‌ی عمرش دوام می‌آورد.</p>
+    </div>
+  </div>
+
+  <!-- Case 6 -->
+  <div class="case">
+    <div class="case-head"><span class="badge">مورد ۶</span> مهندس و دندان‌پزشک با درآمد بالا</div>
+    <div class="case-body">
+      <h5>وضعیت</h5>
+      <p>زوجی متشکل از یک مهندس و یک دندان‌پزشک، هر دو با درآمد بالا، خانه‌ای بزرگ با وام سنگین و سبک زندگی پرهزینه دارند. پس‌انداز منظمی ندارند.</p>
+      <h5>چالش‌ها</h5>
+      <ul>
+        <li>وام مسکن سنگین وابسته به دو درآمد بالا.</li>
+        <li>نبود انضباط پس‌انداز.</li>
+        <li>بار مالیاتی بالا.</li>
+      </ul>
+      <h5>تحلیل</h5>
+      <p>درآمد بالا بدون حفاظت و انضباط، آسیب‌پذیر است. این زوج به حفاظت قوی و سپس استراتژی‌های رشد مالیات‌کارآمد نیاز دارند.</p>
+      <h5>استراتژی پیشنهادی</h5>
+      <ul>
+        <li>بیمه‌ی عمر مدت‌دار با پوشش بالا برای حفاظت از وام و درآمد هر دو.</li>
+        <li>بیمه‌ی بیماری‌های خاص با توجه به ارزش بالای درآمدشان.</li>
+        <li>پس‌انداز سیستماتیک خودکار برای ایجاد انضباط.</li>
+        <li>بیمه‌ی دائمی با ارزش نقدی برای رشد مالیات‌کارآمد و میراث.</li>
+      </ul>
+      <h5>نتیجه‌ی مورد انتظار</h5>
+      <p>دو درآمد بالا محافظت می‌شوند، انضباط پس‌انداز خودکار شکل می‌گیرد و بار مالیاتی کاهش می‌یابد.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"><span class="di">❖</span></div>
+
+<!-- ============ EXAM ============ -->
+<section class="chapter" id="exam">
+  <span class="chapter-tag">آزمون پایانی</span>
+  <h2>آزمون جامع پایانی</h2>
+  <p class="lead">۳۲ پرسش چهارگزینه‌ای برای سنجش درک شما. این پرسش‌ها فهم را می‌سنجند، نه حفظ را. روی «نمایش پاسخ» بزنید تا توضیح کامل را ببینید.</p>
+  <div class="exam">
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>کدام ترتیب درست در چارچوب تحلیل نیازهای خانواده است؟</div>
+    <ul class="opts">
+        <li>الف) رشد ← حفاظت ← پس‌انداز ← بازنشستگی</li>
+        <li>ب) حفاظت ← پس‌انداز ← رشد ← بازنشستگی ← فراتر رفتن ← تکامل</li>
+        <li>ج) بازنشستگی ← میراث ← حفاظت ← رشد</li>
+        <li>د) پس‌انداز ← رشد ← حفاظت ← میراث</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>ترتیب درست «حفاظت، پس‌انداز، رشد، بازنشستگی، فراتر رفتن، تکامل» است که پایه‌ی مالی را به‌صورت منطقی می‌سازد.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ حفاظت را پس از رشد قرار داده که اشتباه است؛ حفاظت همیشه اول است.</li><li>گزینه ۳ با حفاظت آغاز نمی‌شود و ترتیب پایه را رعایت نمی‌کند.</li><li>گزینه ۴ رشد را پیش از حفاظت قرار می‌دهد که با فلسفه‌ی چارچوب در تضاد است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>چرا حفاظت از درآمد پیش از سرمایه‌گذاری مطرح می‌شود؟</div>
+    <ul class="opts">
+        <li>الف) چون سرمایه‌گذاری سود کمتری دارد</li>
+        <li>ب) چون هر سرمایه‌گذاری یا از پس‌انداز یا از درآمد می‌آید و اگر درآمد محافظت‌نشده باشد همه‌چیز فرو می‌ریزد</li>
+        <li>ج) چون قانون این کار را الزام کرده</li>
+        <li>د) چون مشتریان سرمایه‌گذاری را دوست ندارند</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>درآمد، پایه‌ی تمام برنامه‌های مالی است. اگر درآمد محافظت نشود، منبع هر سرمایه‌گذاری در خطر است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ موضوع سود سرمایه‌گذاری نیست.</li><li>گزینه ۳ یک الزام قانونی مطلق نیست، بلکه یک اصل حرفه‌ای است.</li><li>گزینه ۴ بی‌ربط و نادرست است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>سه خطر اصلی که درآمد را تهدید می‌کنند کدام‌اند؟</div>
+    <ul class="opts">
+        <li>الف) تورم، رکود، نوسان بازار</li>
+        <li>ب) وقفه‌ی شغلی، ازکارافتادگی/بیماری، فوت ناگهانی</li>
+        <li>ج) مالیات، بهره، کارمزد</li>
+        <li>د) طلاق، مهاجرت، بازنشستگی</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>سه خطر اصلی درآمد عبارت‌اند از: وقفه‌ی شغلی، ازکارافتادگی یا بیماری، و فوت ناگهانی.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ خطرهای بازار است، نه خطرهای مستقیم درآمد فردی.</li><li>گزینه ۳ هزینه‌های مالی است، نه خطرهای قطع درآمد.</li><li>گزینه ۴ هرچند مهم، سه خطر اصلی تعریف‌شده در این چارچوب نیست.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>«تست ۹۰ روزه‌ی بانک» به چه چیزی اشاره دارد؟</div>
+    <ul class="opts">
+        <li>الف) زمان لازم برای تأیید وام جدید</li>
+        <li>ب) بازارزیابی توان بازمانده برای حمل وام مسکن پس از فوت یکی از زوج</li>
+        <li>ج) مدت اعتبار پیش‌پرداخت</li>
+        <li>د) دوره‌ی آزمایشی کارت اعتباری</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>پس از فوت یکی از زوج، بانک ظرف حدود ۹۰ روز بررسی می‌کند که آیا بازمانده به‌تنهایی واجد شرایط حمل وام است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ به تأیید وام جدید مربوط است، نه بازارزیابی پس از فوت.</li><li>گزینه ۳ بی‌ربط است.</li><li>گزینه ۴ به کارت اعتباری ربطی ندارد.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>چرا برای حفاظت از بدهی، بیمه‌ی مدت‌دار توصیه می‌شود؟</div>
+    <ul class="opts">
+        <li>الف) چون گران‌تر است</li>
+        <li>ب) چون بدهی موقت است و بیمه‌ی مدت‌دار با ماهیت موقت آن هماهنگ است</li>
+        <li>ج) چون ارزش نقدی می‌سازد</li>
+        <li>د) چون مادام‌العمر است</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>بدهی (مانند وام مسکن) موقت است و طی سال‌ها تسویه می‌شود، پس بیمه‌ی مدت‌دار که موقت و کم‌هزینه است، انتخاب درستی است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ بیمه‌ی مدت‌دار ارزان‌تر است.</li><li>گزینه ۳ ویژگی بیمه‌ی دائمی است، نه دلیل انتخاب مدت‌دار برای بدهی.</li><li>گزینه ۴ ویژگی بیمه‌ی دائمی است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>این باور که «بدهی من با من می‌میرد» چرا اشتباه است؟</div>
+    <ul class="opts">
+        <li>الف) چون بدهی همیشه بخشوده می‌شود</li>
+        <li>ب) چون بدهی به ماترک منتقل می‌شود و طلبکاران از آن وصول می‌کنند</li>
+        <li>ج) چون بانک بدهی را فراموش می‌کند</li>
+        <li>د) چون دولت بدهی را می‌پردازد</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>هنگام فوت، بدهی‌ها به ماترک منتقل می‌شوند و طلبکاران می‌توانند از دارایی‌های ماترک طلب خود را وصول کنند.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ بدهی خودبه‌خود بخشوده نمی‌شود.</li><li>گزینه ۳ نادرست است؛ بانک طلب خود را پیگیری می‌کند.</li><li>گزینه ۴ نادرست است؛ دولت بدهی شخصی را نمی‌پردازد.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>هدف توصیه‌شده برای صندوق اضطراری چقدر است؟</div>
+    <ul class="opts">
+        <li>الف) یک هفته هزینه</li>
+        <li>ب) ۳ تا ۶ ماه (بهتر: ۶ ماه تا ۱ سال) هزینه‌ی زندگی</li>
+        <li>ج) ۱۰ سال هزینه</li>
+        <li>د) معادل کل وام مسکن</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>هدف صندوق اضطراری، ۳ تا ۶ ماه هزینه و در حالت ایده‌آل ۶ ماه تا ۱ سال هزینه‌ی زندگی است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ بسیار کم است و پوشش کافی نمی‌دهد.</li><li>گزینه ۳ بیش از حد است و سرمایه را بی‌جهت راکد می‌کند.</li><li>گزینه ۴ هدف صندوق اضطراری نیست.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>چرا نباید کل فضای TFSA را به صندوق اضطراری اختصاص داد؟</div>
+    <ul class="opts">
+        <li>الف) چون TFSA مشمول مالیات است</li>
+        <li>ب) چون فضای ارزشمند معاف از مالیات با سرمایه‌گذاری کم‌بازده اشغال می‌شود</li>
+        <li>ج) چون TFSA برای اضطراری مجاز نیست</li>
+        <li>د) چون TFSA بهره ندارد</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>TFSA فضای رشد معاف از مالیات است؛ پر کردن کل آن با پول کم‌بازده‌ی اضطراری، این فرصت ارزشمند را هدر می‌دهد.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ TFSA معاف از مالیات است.</li><li>گزینه ۳ نادرست است؛ بخشی از TFSA می‌تواند اضطراری باشد.</li><li>گزینه ۴ نادرست است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>تفاوت اصلی مالیاتی بهره‌ی حساب پس‌انداز پربهره و رشد TFSA چیست؟</div>
+    <ul class="opts">
+        <li>الف) هر دو معاف از مالیات‌اند</li>
+        <li>ب) بهره‌ی حساب پس‌انداز ۱۰۰٪ مشمول مالیات است اما رشد TFSA معاف است</li>
+        <li>ج) هر دو مشمول مالیات‌اند</li>
+        <li>د) TFSA مالیات بیشتری دارد</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>بهره‌ی حساب پس‌انداز کاملاً مشمول مالیات بر درآمد است، در حالی‌که رشد و برداشت TFSA معاف از مالیات است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ بهره‌ی حساب پس‌انداز مشمول مالیات است.</li><li>گزینه ۳ نادرست است؛ TFSA معاف است.</li><li>گزینه ۴ نادرست است؛ برعکس است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>چرا نباید از RRSP به‌عنوان صندوق اضطراری استفاده کرد؟</div>
+    <ul class="opts">
+        <li>الف) چون RRSP رشد ندارد</li>
+        <li>ب) چون برداشت از RRSP کاملاً مشمول مالیات است</li>
+        <li>ج) چون RRSP معاف از مالیات است</li>
+        <li>د) چون RRSP نقد نمی‌شود</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>برداشت از RRSP کاملاً مشمول مالیات است، پس استفاده از آن به‌عنوان نقدینگی اضطراری ناکارآمد است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ RRSP رشد دارد.</li><li>گزینه ۳ نادرست است؛ RRSP مالیات معوق دارد نه معافیت.</li><li>گزینه ۴ نادرست است؛ RRSP قابل برداشت است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>کدام‌یک از منابع درآمد بازنشستگی معاف از مالیات است؟</div>
+    <ul class="opts">
+        <li>الف) CPP/QPP</li>
+        <li>ب) RRSP/RRIF</li>
+        <li>ج) TFSA</li>
+        <li>د) مستمری شرکتی</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ج»</div>
+      <p>TFSA تنها منبعی است که برداشت از آن کاملاً معاف از مالیات است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ (CPP/QPP) مشمول مالیات است.</li><li>گزینه ۲ (RRSP/RRIF) کاملاً مشمول مالیات است.</li><li>گزینه ۴ (مستمری شرکتی) مشمول مالیات است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>منطق اصلی RRSP کدام است؟</div>
+    <ul class="opts">
+        <li>الف) معافیت کامل برداشت</li>
+        <li>ب) کاهش مالیات امروز در نرخ بالا و پرداخت مالیات بعداً در نرخ پایین‌تر</li>
+        <li>ج) نبود هرگونه مالیات</li>
+        <li>د) افزایش مالیات امروز</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>RRSP اجازه می‌دهد امروز مالیات را در نرخ بالای دوران کار کاهش دهید و بعداً در بازنشستگی با نرخ پایین‌تر مالیات بپردازید.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ ویژگی TFSA است، نه RRSP.</li><li>گزینه ۳ نادرست است؛ RRSP مالیات معوق دارد.</li><li>گزینه ۴ برعکس واقعیت است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>در مقایسه‌ی خانه و بیمه، چرا بیمه کم‌هزینه‌ترین روش ساختن دارایی انتقالی است؟</div>
+    <ul class="opts">
+        <li>الف) چون خانه ارزش ندارد</li>
+        <li>ب) چون ساختن دارایی یک‌میلیونی از طریق خانه ~۱.۶ میلیون هزینه دارد اما از طریق بیمه ~۲۰۰ هزار</li>
+        <li>ج) چون بیمه همیشه سود می‌دهد</li>
+        <li>د) چون خانه مالیات ندارد</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>ساختن یک دارایی یک‌میلیون‌دلاری از طریق خانه با احتساب بهره حدود ۱.۶ میلیون هزینه دارد، اما از طریق بیمه ممکن است تنها حدود ۲۰۰ هزار دلار حق‌بیمه نیاز باشد.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ خانه دارایی ارزشمندی است.</li><li>گزینه ۳ یک ادعای مطلق و نادرست است.</li><li>گزینه ۴ نادرست است؛ خانه هنگام انتقال هزینه و مالیات دارد.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>در لحظه‌ی شروع، ارزش خالص (Equity) خانه‌ی تازه‌خریداری‌شده و بیمه‌ی تازه چقدر است؟</div>
+    <ul class="opts">
+        <li>الف) خانه بیشتر است</li>
+        <li>ب) هر دو صفر است</li>
+        <li>ج) بیمه بیشتر است</li>
+        <li>د) هر دو یک میلیون است</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>در ابتدای کار، نه پولی در بیمه انباشته شده و نه اصل وام خانه پرداخت شده، پس ارزش خالص هر دو صفر است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱، ۳ و ۴ نادرست‌اند؛ هیچ‌کدام در لحظه‌ی شروع ارزش خالص ندارند.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>«واگذاری فرضی» (Deemed Disposition) چیست؟</div>
+    <ul class="opts">
+        <li>الف) فروش واقعی دارایی پیش از فوت</li>
+        <li>ب) فرض قانونی فروش تمام دارایی‌ها هنگام فوت که مالیات بر عایدی سرمایه را فعال می‌کند</li>
+        <li>ج) بخشش دارایی به خیریه</li>
+        <li>د) انتقال بدون مالیات دارایی</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>هنگام فوت، قانون فرض می‌کند فرد تمام دارایی‌هایش را فروخته است و مالیات بر عایدی سرمایه محاسبه می‌شود.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ فروش واقعی نیست بلکه فرضی است.</li><li>گزینه ۳ بی‌ربط است.</li><li>گزینه ۴ برعکس واقعیت است؛ مالیات فعال می‌شود.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>هزینه‌های انتقال ماترک معمولاً چه محدوده‌ای دارند؟</div>
+    <ul class="opts">
+        <li>الف) کمتر از ۱٪</li>
+        <li>ب) ۷ تا ۱۰ درصد و گاهی تا ۱۵ درصد</li>
+        <li>ج) ۵۰ درصد</li>
+        <li>د) ثابت و معادل ۱۰۰۰ دلار</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>هزینه‌های حقوقی، حسابداری، وصی و دادگاه معمولاً ۷ تا ۱۰ درصد و گاهی تا ۱۵ درصد ارزش دارایی‌ها را در بر می‌گیرند.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ بسیار کم‌برآورد است.</li><li>گزینه ۳ بیش‌برآورد است.</li><li>گزینه ۴ نادرست است؛ هزینه‌ها درصدی از دارایی‌اند نه مبلغی ثابت.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>بزرگ‌ترین مزیت ایجاد نقدینگی از طریق بیمه برای ماترک چیست؟</div>
+    <ul class="opts">
+        <li>الف) افزایش مالیات</li>
+        <li>ب) عدم فشار بر وراث برای فروش دارایی در زمان نامناسب</li>
+        <li>ج) کاهش ارزش دارایی</li>
+        <li>د) حذف وصیت‌نامه</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>نقدینگی بیمه‌ای اجازه می‌دهد هزینه‌های انتقال پرداخت شود بدون آنکه وراث مجبور به فروش دارایی در بازار نامناسب شوند.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ برعکس هدف است.</li><li>گزینه ۳ نادرست است.</li><li>گزینه ۴ نادرست است؛ بیمه جایگزین وصیت‌نامه نیست.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>«برابرسازی ماترک» (Estate Equalization) چه کاربردی دارد؟</div>
+    <ul class="opts">
+        <li>الف) افزایش مالیات وراث</li>
+        <li>ب) تقسیم عادلانه‌ی ارث، به‌ویژه وقتی دارایی اصلی قابل‌تقسیم نیست</li>
+        <li>ج) فروش اجباری کسب‌وکار</li>
+        <li>د) حذف یکی از وراث</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>وقتی دارایی اصلی (مانند کسب‌وکار) قابل‌تقسیم نیست، بیمه به یک وارث پرداخت می‌شود تا ماترک عادلانه شود.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ هدف آن نیست.</li><li>گزینه ۳ برعکس هدف است؛ از تکه‌تکه‌شدن جلوگیری می‌کند.</li><li>گزینه ۴ نادرست است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>کدام ترکیب منابع درآمد بازنشستگی بدون مالیات است؟</div>
+    <ul class="opts">
+        <li>الف) RRSP با برداشت</li>
+        <li>ب) CPP</li>
+        <li>ج) ارزش نقدی بیمه با استراتژی وثیقه‌ای</li>
+        <li>د) مستمری شرکتی</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ج»</div>
+      <p>ارزش نقدی بیمه‌ی دائمی با استفاده از استراتژی وثیقه‌ای می‌تواند درآمد بدون مالیات ایجاد کند.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ مشمول مالیات است.</li><li>گزینه ۲ مشمول مالیات است.</li><li>گزینه ۴ مشمول مالیات است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>سه عامل کلیدی در تصمیم سرمایه‌گذاری کدام‌اند؟</div>
+    <ul class="opts">
+        <li>الف) سن، جنسیت، شغل</li>
+        <li>ب) افق زمانی، تحمل ریسک، هدف سرمایه‌گذاری</li>
+        <li>ج) بانک، بیمه، مالیات</li>
+        <li>د) سهام، اوراق، طلا</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>سه عامل اصلی: افق زمانی، تحمل ریسک و هدف سرمایه‌گذاری، که دسته‌بندی رشدی/متوازن/سهامی را تعیین می‌کنند.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ عوامل تعیین‌کننده‌ی پرتفوی نیستند.</li><li>گزینه ۳ ابزارها هستند نه عوامل تصمیم.</li><li>گزینه ۴ انواع دارایی‌اند نه عوامل تصمیم.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>درباره‌ی صندوق‌های تفکیک‌شده‌ی امروزی کدام درست است؟</div>
+    <ul class="opts">
+        <li>الف) همیشه MER بسیار بالاتری دارند</li>
+        <li>ب) امروز تنوع و MER تقریباً مشابه صندوق‌های مشترک دارند</li>
+        <li>ج) تنوع بسیار کمی دارند</li>
+        <li>د) فقط برای بازنشستگان مناسب‌اند</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>برخلاف گذشته، امروز صندوق‌های تفکیک‌شده تنوع و نسبت هزینه‌ی مدیریت تقریباً مشابه صندوق‌های مشترک دارند.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ مربوط به گذشته است، نه امروز.</li><li>گزینه ۳ نادرست است؛ تنوع آن‌ها افزایش یافته.</li><li>گزینه ۴ نادرست است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>برای سرمایه‌گذاری بلندمدت، کدام گزینه‌ی تضمین معمولاً بهتر است؟</div>
+    <ul class="opts">
+        <li>الف) ۱۰۰/۱۰۰ با بالاترین MER</li>
+        <li>ب) ۷۵/۱۰۰ با کمترین MER</li>
+        <li>ج) بدون هیچ تضمینی</li>
+        <li>د) تضمین متغیر روزانه</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>برای بلندمدت، گزینه‌ی ۷۵/۱۰۰ با کمترین MER معمولاً بهتر است چون هزینه‌ی اضافی تضمین کامل در بلندمدت توجیه کمتری دارد.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ هزینه‌ی غیرضروری بالایی دارد.</li><li>گزینه ۳ حفاظت لازم را ندارد.</li><li>گزینه ۴ یک مفهوم واقعی استاندارد نیست.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>فلسفه‌ی «فروش آموزشی» (Educational Selling) چیست؟</div>
+    <ul class="opts">
+        <li>الف) فشار حداکثری برای فروش</li>
+        <li>ب) آموزش مفهوم به مشتری تا خودش تصمیم آگاهانه بگیرد</li>
+        <li>ج) پنهان‌کردن جزئیات محصول</li>
+        <li>د) تمرکز صرف بر کمیسیون</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>در فروش آموزشی، مشاور با پرسش و توضیح ساده، مشتری را آگاه می‌کند و تصمیم نهایی را به او می‌سپارد؛ این هم اخلاقی‌تر و هم مؤثرتر است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ برعکس فلسفه‌ی آموزشی است.</li><li>گزینه ۳ غیراخلاقی و نادرست است.</li><li>گزینه ۴ با روح مشاوره در تضاد است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>بهترین روش تمرین گفت‌وگوهای مشاوره کدام است؟</div>
+    <ul class="opts">
+        <li>الف) فقط مطالعه‌ی فردی</li>
+        <li>ب) تمرین دونفره (Two-by-Two) و ایفای نقش با هم‌تیمی‌ها</li>
+        <li>ج) تماشای ویدئو بدون تمرین</li>
+        <li>د) حفظ‌کردن بدون تکرار</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>بهترین روش، تمرین دونفره و ایفای نقش است تا کلمات به‌راحتی از زبان مشاور جاری شود.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ به‌تنهایی کافی نیست.</li><li>گزینه ۳ بدون تمرین عملی مؤثر نیست.</li><li>گزینه ۴ بدون تکرار، مهارت نمی‌سازد.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>چرا مشاور باید پس از ثبت بیمه، جلسه‌ی دومی برای TFSA و سرمایه‌گذاری بگذارد؟</div>
+    <ul class="opts">
+        <li>الف) برای گرفتن کمیسیون بیشتر بدون ارزش</li>
+        <li>ب) برای پوشش کامل تمام هفت حوزه و عمل به نقش مشاور جامع</li>
+        <li>ج) چون قانون آن را الزام کرده</li>
+        <li>د) چون مشتری بیمه را دوست ندارد</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>مشاور جامع باید تمام هفت حوزه را پوشش دهد؛ توقف پس از بیمه و فراموش‌کردن TFSA و RRSP یک اشتباه بزرگ است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نگاه نادرست و غیرحرفه‌ای است.</li><li>گزینه ۳ یک الزام قانونی مطلق نیست بلکه اصل حرفه‌ای است.</li><li>گزینه ۴ بی‌ربط و نادرست است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>کمک‌هزینه‌ی تحصیلی کانادا (CESG) در RESP چگونه عمل می‌کند؟</div>
+    <ul class="opts">
+        <li>الف) دولت کل هزینه‌ی دانشگاه را می‌پردازد</li>
+        <li>ب) دولت معادل ۲۰٪ واریزی سالانه را تا سقف مشخص اضافه می‌کند</li>
+        <li>ج) فقط وام دانشجویی می‌دهد</li>
+        <li>د) هیچ کمکی وجود ندارد</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>CESG معادل ۲۰٪ واریزی سالانه (به‌طور معمول تا ۵۰۰ دلار روی ۲٬۵۰۰ دلار) را به‌صورت بلاعوض اضافه می‌کند.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ دولت کل هزینه را نمی‌پردازد.</li><li>گزینه ۳ نادرست است؛ CESG کمک بلاعوض است نه وام.</li><li>گزینه ۴ نادرست است؛ کمک وجود دارد.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>ویژگی منحصربه‌فرد FHSA چیست؟</div>
+    <ul class="opts">
+        <li>الف) فقط برداشت معاف دارد</li>
+        <li>ب) هم کسر مالیاتی هنگام واریز (مثل RRSP) و هم برداشت معاف (مثل TFSA) دارد</li>
+        <li>ج) هیچ مزیت مالیاتی ندارد</li>
+        <li>د) فقط برای بازنشستگی است</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>FHSA ترکیبی منحصربه‌فرد است: کسر مالیاتی هنگام واریز مانند RRSP و برداشت کاملاً معاف از مالیات برای خرید اولین خانه مانند TFSA.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ ناقص است؛ کسر مالیاتی را نادیده می‌گیرد.</li><li>گزینه ۳ نادرست است؛ مزایای مالیاتی قابل‌توجهی دارد.</li><li>گزینه ۴ نادرست است؛ برای خرید اولین خانه است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>درباره‌ی تأخیر در دریافت CPP پس از ۶۵ سالگی کدام درست است؟</div>
+    <ul class="opts">
+        <li>الف) مبلغ کاهش می‌یابد</li>
+        <li>ب) مبلغ مادام‌العمر افزایش می‌یابد</li>
+        <li>ج) هیچ تأثیری ندارد</li>
+        <li>د) دریافت غیرممکن می‌شود</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>تأخیر در دریافت CPP پس از ۶۵ سالگی، مبلغ مستمری مادام‌العمر را افزایش می‌دهد و محافظت بهتری در برابر طول عمر بالا فراهم می‌کند.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ مربوط به دریافت زودهنگام (قبل از ۶۵) است.</li><li>گزینه ۳ نادرست است؛ تأخیر اثر مثبت دارد.</li><li>گزینه ۴ نادرست است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>حساب پرداخت سرمایه (CDA) چه مزیتی برای متخصص شرکتی دارد؟</div>
+    <ul class="opts">
+        <li>الف) افزایش مالیات شرکت</li>
+        <li>ب) انتقال مزیت فوت بیمه‌ی شرکتی به‌صورت سود سهام معاف از مالیات به وراث</li>
+        <li>ج) حذف نیاز به حسابدار</li>
+        <li>د) کاهش پوشش بیمه</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>CDA اجازه می‌دهد مزیت فوت بیمه‌ی متعلق به شرکت (پس از کسر هزینه‌ی پایه) به‌صورت سود سهام معاف از مالیات به وراث منتقل شود.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ برعکس واقعیت است.</li><li>گزینه ۳ بی‌ربط است.</li><li>گزینه ۴ نادرست است.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>در کانادا، نقش «مالیات بر ارث» را عملاً چه چیزی ایفا می‌کند؟</div>
+    <ul class="opts">
+        <li>الف) مالیات مستقیم بر ارث</li>
+        <li>ب) واگذاری فرضی دارایی‌ها هنگام فوت</li>
+        <li>ج) مالیات بر فروش خانه‌ی اصلی</li>
+        <li>د) هیچ مالیاتی وجود ندارد</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>کانادا مالیات بر ارث مستقیم ندارد، اما واگذاری فرضی دارایی‌ها هنگام فوت عملاً همان نقش را ایفا می‌کند و مالیات بر عایدی سرمایه را فعال می‌کند.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ مالیات بر ارث مستقیم وجود ندارد.</li><li>گزینه ۳ ناقص و گمراه‌کننده است؛ خانه‌ی اصلی معافیت دارد.</li><li>گزینه ۴ نادرست است؛ واگذاری فرضی مالیات ایجاد می‌کند.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>تفاوت اصلی بیمه‌ی ازکارافتادگی و بیمه‌ی بیماری‌های خاص چیست؟</div>
+    <ul class="opts">
+        <li>الف) هیچ تفاوتی ندارند</li>
+        <li>ب) ازکارافتادگی درآمد ماهانه را جایگزین می‌کند، بیماری‌های خاص یک مبلغ یکجا می‌دهد</li>
+        <li>ج) هر دو فقط هنگام فوت پرداخت می‌کنند</li>
+        <li>د) بیماری‌های خاص فقط هزینه‌ی درمان را می‌دهد</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>بیمه‌ی ازکارافتادگی درصدی از درآمد را به‌صورت ماهانه جایگزین می‌کند، اما بیمه‌ی بیماری‌های خاص یک مبلغ یکجای معاف از مالیات می‌دهد که آزادانه قابل استفاده است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نادرست است؛ تفاوت اساسی دارند.</li><li>گزینه ۳ نادرست است؛ این‌ها در زمان حیات پرداخت می‌شوند.</li><li>گزینه ۴ نادرست است؛ مبلغ بیماری‌های خاص آزادانه قابل استفاده است نه فقط درمان.</li></ul>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="qtext"><span class="qnum"></span>چرا مستندسازی هر جلسه با مشتری اهمیت دارد؟</div>
+    <ul class="opts">
+        <li>الف) فقط برای پر کردن وقت</li>
+        <li>ب) چون هم مشتری و هم اعتبار حرفه‌ای مشاور را در برابر نهاد ناظر محافظت می‌کند</li>
+        <li>ج) چون مشتری آن را می‌خواهد</li>
+        <li>د) اهمیتی ندارد</li>
+    </ul>
+    <button class="reveal" onclick="toggleAns(this)">نمایش پاسخ</button>
+    <div class="answer">
+      <div class="correct">پاسخ صحیح: گزینه‌ی «ب»</div>
+      <p>مستندسازی نشان می‌دهد مشاور تمام حوزه‌ها را بررسی کرده و وظیفه‌ی حرفه‌ای خود را انجام داده است؛ این پرونده، سپر او در برابر هر بازرسی است.</p>
+      <p><strong>چرا گزینه‌های دیگر نادرست‌اند:</strong></p>
+      <ul><li>گزینه ۱ نگاه نادرست است.</li><li>گزینه ۳ ناقص است؛ دلیل اصلی محافظت حرفه‌ای و انطباق است.</li><li>گزینه ۴ کاملاً نادرست است.</li></ul>
+    </div>
+  </div>
+  </div>
+</section>
+</div><!-- /.wrap -->
+
+<footer>
+  <div class="fbrand">راهنمای جامع مشاوران مالی</div>
+  <p>اصول جامع برنامه‌ریزی مالی و حفاظت از خانواده</p>
+  <p style="opacity:.6;margin-top:10px">یک منبع آموزشی مستقل برای مشاوران مالی، مشاوران بیمه و برنامه‌ریزان ثروت</p>
+  <p style="opacity:.5;margin-top:14px;font-size:.8rem">این کتاب صرفاً جنبه‌ی آموزشی دارد و جایگزین مشاوره‌ی تخصصی مالی، حقوقی یا مالیاتی فردی نیست.</p>
+</footer>
+</main>
+
+<script>
+function toggleNav(){
+  document.getElementById('sidenav').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function toggleAns(btn){
+  var ans = btn.nextElementSibling;
+  ans.classList.toggle('show');
+  btn.textContent = ans.classList.contains('show') ? 'پنهان کردن پاسخ' : 'نمایش پاسخ';
+}
+// auto-close nav on link click
+document.querySelectorAll('.sidenav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleNav(); });
+});
+// progress bar
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+});
+</script>
+</body>
+</html>
